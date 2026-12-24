@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c30eef5e645f54d8f4191105249f7c, type: 3}
+  m_Name: Weapon_con
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.WeaponDef
+  weaponId: con
+  displayName: "C\xF4n"
+  strength: "\u0110\xF2n n\u1EB7ng, ph\xE1 th\u1EBF \u0111\u1EE1"
+  weakness: "Ch\u1EADm"
+  lightAttack: {fileID: 11400000, guid: fe5964711b0ee7742b787d022e918be2, type: 2}
+  heavyAttack: {fileID: 11400000, guid: 4fed11ad15d5d0d49b40b36eeaa663e9, type: 2}
+  throwAttack: {fileID: 11400000, guid: ce91b57c590cc934eaa72cf578d3e318, type: 2}
+  reach: 1.6
+  maxDurability: 25
+  throwMode: 0
+  throwDamage: 18
+  throwSpeed: 14
+  throwRange: 9
+  throwHitboxSize: {x: 1, y: 0.5}
+  throwHeight: 1.75
+  pullRange: 3
+  pullGap: 0.2
+  pullStaggerSeconds: 0.5
+  pullMaxHeightDifference: 0.5
+  color: {r: 0.11764706, g: 0.105882354, b: 0.09411765, a: 1}
+  visualSize: {x: 1.5, y: 0.22}

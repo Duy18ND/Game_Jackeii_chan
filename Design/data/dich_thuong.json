@@ -1,0 +1,49 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "trang_thai": "de_xuat",
+  "_nguon": "Biến thể dao, gậy, ném bùn, vật là chốt; số là đề xuất",
+  "dich": [
+    {
+      "id": "linh_bong_tay_khong",
+      "mau": 20,
+      "hanh_vi": "Đấm 2 đòn, hay đỡ",
+      "roi": null
+    },
+    {
+      "id": "linh_bong_dao",
+      "mau": 18,
+      "hanh_vi": "Lao tới đâm nhanh",
+      "roi": "dao"
+    },
+    {
+      "id": "linh_bong_gay",
+      "mau": 24,
+      "hanh_vi": "Quét tầm xa",
+      "roi": "gay_tre"
+    },
+    {
+      "id": "linh_bong_nem_bun",
+      "mau": 14,
+      "hanh_vi": "Đứng xa ném bùn, làm chậm 1 giây",
+      "roi": null
+    },
+    {
+      "id": "linh_bong_vat",
+      "mau": 30,
+      "hanh_vi": "Tìm cách nắm Trường; trống báo trước",
+      "roi": null
+    }
+  ],
+  "so_dich_tan_cong_cung_luc": {
+    "de": 3,
+    "thuong": 4,
+    "kho": 5
+  },
+  "chiu_thua": {
+    "quy_giay": 3,
+    "danh_khi_quy": "danh_qua_tay"
+  }
+}

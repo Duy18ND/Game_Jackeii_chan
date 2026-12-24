@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9c30eef5e645f54d8f4191105249f7c, type: 3}
+  m_Name: Weapon_dao
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.WeaponDef
+  weaponId: dao
+  displayName: "\u0110ao"
+  strength: "S\xE1t th\u01B0\u01A1ng cao"
+  weakness: "Kh\xF4ng v\xE0o th\u1EBF v\u1EADt khi \u0111ang c\u1EA7m"
+  lightAttack: {fileID: 11400000, guid: 36b5aff87f26e8748b85a405c0d545f9, type: 2}
+  heavyAttack: {fileID: 11400000, guid: eb7e0f4455bd2bb4487cf731b6809529, type: 2}
+  throwAttack: {fileID: 11400000, guid: c0c89162621c1cb4a89d20474f2c5922, type: 2}
+  reach: 1.3
+  maxDurability: 15
+  throwMode: 0
+  throwDamage: 20
+  throwSpeed: 14
+  throwRange: 9
+  throwHitboxSize: {x: 1, y: 0.5}
+  throwHeight: 1.75
+  pullRange: 3
+  pullGap: 0.2
+  pullStaggerSeconds: 0.5
+  pullMaxHeightDifference: 0.5
+  color: {r: 0.70980394, g: 0.27058825, b: 0.16470589, a: 1}
+  visualSize: {x: 0.95, y: 0.18}

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d6db713ed4322847adf7f73f43e4112, type: 3}
+  m_Name: PickupConfig
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.PickupConfig
+  smallCoinValue: 1
+  bigCoinValue: 5
+  magnetRadius: 1.8
+  magnetSpeed: 12
+  magnetTargetHeight: 1.2
+  magnetCollectDistance: 0.3
+  xoiHealAmount: 15
+  despawnSeconds: 12
+  collectDelaySeconds: 0.35
+  pickupRadius: 0.4
+  scatterSpeedX: 3
+  scatterSpeedY: 6
+  gravity: 20
+  dropSpawnHeight: 0.8
+  pickupSprite: {fileID: 8982186863062480361, guid: 7cf09088f0b6e4244bc7612ed26b08fc, type: 3}
+  smallCoinColor: {r: 0.85, g: 0.65, b: 0.2, a: 1}
+  bigCoinColor: {r: 1, g: 0.82, b: 0.3, a: 1}
+  xoiColor: {r: 0.95, g: 0.92, b: 0.82, a: 1}
+  smallCoinSize: {x: 0.3, y: 0.3}
+  bigCoinSize: {x: 0.45, y: 0.45}
+  xoiSize: {x: 0.6, y: 0.4}
+  sortingOrder: 6

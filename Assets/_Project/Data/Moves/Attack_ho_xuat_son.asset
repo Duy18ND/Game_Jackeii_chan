@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b431d35fcf1fc5d4b8a8db540bb23f73, type: 3}
+  m_Name: Attack_ho_xuat_son
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.AttackDef
+  attackId: ho_xuat_son
+  displayName: "H\u1ED5 Xu\u1EA5t S\u01A1n"
+  height: 1
+  deliveryKind: 0
+  damage: 14
+  knockbackSpeed: 8
+  hitstunSeconds: 0.55
+  isHeavy: 1
+  breaksGuard: 1
+  knocksDown: 0
+  hitstopFrames: 8
+  screenShakeIntensity: 0.14
+  startupFrames: 10
+  activeFrames: 6
+  recoveryFrames: 18
+  hitboxSize: {x: 1.6, y: 1.1}
+  hitboxOffset: {x: 1.2, y: 1.7}

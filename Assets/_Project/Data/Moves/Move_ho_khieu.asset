@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29455cd83ae546c4ca20226d88180c87, type: 3}
+  m_Name: Move_ho_khieu
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.SpecialMoveDef
+  moveId: ho_khieu
+  displayName: "H\u1ED5 Khi\u1EBFu"
+  costSegments: 1
+  requiresUnlock: 1
+  unlockPageId: trang_4
+  input: 3
+  attack: {fileID: 11400000, guid: c58da662e8956444faca1dc53ef2b0a2, type: 2}
+  lungeSpeed: 0

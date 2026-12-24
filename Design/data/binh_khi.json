@@ -1,0 +1,83 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_luat": "Điểm mạnh/yếu là chốt. Đang cầm binh khí thì không vào thế vật (chốt). Rơi khi bị đánh mạnh (chốt). Số là đề xuất.",
+  "mang_toi_da": {
+    "gia_tri": 2,
+    "cong_tay_khong": true,
+    "trang_thai": "de_xuat"
+  },
+  "binh_khi": [
+    {
+      "id": "tay_khong",
+      "ten": "Tay không",
+      "manh": "Nhanh, vào thế vật được",
+      "yeu": "Tầm ngắn",
+      "vao_the_vat": true,
+      "tam": 0.8,
+      "sat_thuong_nhe": 4,
+      "sat_thuong_nang": 12,
+      "do_ben": null
+    },
+    {
+      "id": "gay_tre",
+      "ten": "Gậy tre",
+      "manh": "Tầm xa, quét được đám đông",
+      "yeu": "Yếu khi bị áp sát",
+      "vao_the_vat": false,
+      "tam": 2.0,
+      "sat_thuong_nhe": 5,
+      "sat_thuong_nang": 10,
+      "do_ben": 20
+    },
+    {
+      "id": "con",
+      "ten": "Côn",
+      "manh": "Đòn nặng, phá thế đỡ",
+      "yeu": "Chậm",
+      "vao_the_vat": false,
+      "tam": 1.6,
+      "sat_thuong_nhe": 6,
+      "sat_thuong_nang": 18,
+      "do_ben": 25
+    },
+    {
+      "id": "xich",
+      "ten": "Xích",
+      "manh": "Kéo địch lại gần để vật",
+      "yeu": "Dễ bị hóa giải",
+      "vao_the_vat": false,
+      "tam": 3.0,
+      "sat_thuong_nhe": 4,
+      "sat_thuong_nang": 6,
+      "do_ben": 18,
+      "dac_biet": "K kéo địch trong tầm 3 đơn vị lại sát, rồi tự chuyển tay không"
+    },
+    {
+      "id": "dao",
+      "ten": "Đao",
+      "manh": "Sát thương cao",
+      "yeu": "Không vào thế vật khi đang cầm",
+      "vao_the_vat": false,
+      "tam": 1.3,
+      "sat_thuong_nhe": 8,
+      "sat_thuong_nang": 20,
+      "do_ben": 15
+    },
+    {
+      "id": "song_kiem",
+      "ten": "Song kiếm (chỉ Lam)",
+      "manh": "Rất nhanh",
+      "yeu": "Ít máu",
+      "vao_the_vat": false,
+      "tam": 1.1,
+      "sat_thuong_nhe": 3,
+      "sat_thuong_nang": 8,
+      "do_ben": null,
+      "chi_lam": true
+    }
+  ],
+  "_don_vi": "tầm tính bằng đơn vị Unity (PPU 16, 1 đơn vị = 16 px)"
+}

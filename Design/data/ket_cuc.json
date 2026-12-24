@@ -1,0 +1,38 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "ket_cuc": [
+    {
+      "id": "dong_cua_vo_duong",
+      "ten": "Đóng Cửa Võ Đường",
+      "dieu_kien": "Thắng Bà Mười Tám, Tâm thấp",
+      "noi_dung": "Trường mang quyền phổ về và khóa lại như cũ; Lam ở lại am",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "hai_nga_duong",
+      "ten": "Hai Ngả Đường",
+      "dieu_kien": "Thắng, Tâm trung bình hoặc thiếu trang quyền phổ",
+      "noi_dung": "Lam về làng nhưng hai anh em đi hai đường riêng",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "truyen_quyen",
+      "ten": "Truyền Quyền",
+      "dieu_kien": "Đủ 9 trang, Tâm cao, qua pha cuối chỉ dùng hóa giải (Hổ Quy Sơn)",
+      "noi_dung": "Trường mở sới dạy quyền cho cả làng, Lam cùng dạy",
+      "trang_thai": "chot"
+    }
+  ],
+  "thu_tu_xet": {
+    "trang_thai": "de_xuat",
+    "buoc": [
+      "Đủ 9 trang và Tâm cao: mở pha ẩn Hổ Quy Sơn. Qua được: truyen_quyen. Ra đòn trúng trong pha: hai_nga_duong",
+      "Tâm thấp: dong_cua_vo_duong",
+      "Còn lại: hai_nga_duong"
+    ]
+  },
+  "co_trong_ban_dau": false
+}

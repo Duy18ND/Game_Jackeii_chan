@@ -1,0 +1,144 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_luat": "Lối đánh và mô tả pha là chốt; máu, % chuyển pha, thời gian là đề xuất.",
+  "trum": [
+    {
+      "id": "ga_dau_linh",
+      "man": "man1_ha_de",
+      "binh_khi": "con",
+      "mau": 160,
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Quét côn rộng trên sân",
+          "tu_mau": 1.0,
+          "de_xuat": "Quét ngang (ngồi né), bổ trên (đỡ/hóa giải), đâm lao (nhảy). Thở 1,5 giây sau 3 đòn"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Gọi Lính Bóng; phải vật ngã hắn khi trống dồn",
+          "tu_mau": 0.5,
+          "de_xuat": "2 Lính Bóng mỗi 15 giây; dưới 25% máu bỏ côn lao vào nắm"
+        }
+      ],
+      "roi": "con"
+    },
+    {
+      "id": "thuy_xa",
+      "man": "man2_ben_van",
+      "binh_khi": "xich",
+      "mau": 180,
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Quăng xích từ thuyền bên cạnh",
+          "tu_mau": 1.0,
+          "de_xuat": "Xích thẳng (đỡ/ngồi), xích vòng cao (nhảy); hóa giải thì kéo ngược hắn lại 3 giây"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Nhảy sang thuyền Trường, thuyền chòng chành; đứng sai bên bị kéo xuống nước",
+          "tu_mau": 0.55,
+          "de_xuat": "Đứng bên đối diện để cân thuyền, áp sát khi hắn đánh hụt"
+        }
+      ],
+      "roi": [
+        "trang_1",
+        "xich"
+      ]
+    },
+    {
+      "id": "lao_ca_kheo",
+      "man": "man3_con_muoi",
+      "binh_khi": "con",
+      "mau": 150,
+      "thanh_vung": 100,
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Đánh từ trên cao, chỉ trúng khi đánh vào cà kheo",
+          "de_xuat": "Đòn thấp giảm thanh vững; vững 0 thì sang pha 2"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Thủy triều lên, lão mất thăng bằng; vào thế vật để kết thúc",
+          "de_xuat": "Chậm 50%; quá 30 giây thì về pha 1 với vững 50"
+        }
+      ],
+      "roi": "gay_tre"
+    },
+    {
+      "id": "lam_boss",
+      "man": "man3_con_muoi",
+      "binh_khi": "song_kiem",
+      "thanh_the": 100,
+      "khong_danh_guc": true,
+      "thang_bang": "quat_ngua",
+      "tam": "không cộng không trừ (đề xuất)",
+      "nhac": "làn chèo chậm và buồn",
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Song kiếm rất nhanh",
+          "de_xuat": "Chuỗi 5 nhát; hóa giải nhát 5 thì Lam mất 30 thế"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Dùng các chiêu Hắc Hổ quyền học lén",
+          "de_xuat": "Hổ Xuất Sơn, Hổ Vĩ Tảo, Hổ Trảo; Lam cũng tìm cách nắm"
+        }
+      ]
+    },
+    {
+      "id": "do_sat",
+      "man": "man4_cong_da",
+      "nac_vat": 3,
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Vật trên mặt cống, thua keo bị đẩy về phía nước",
+          "de_xuat": "Thua keo lùi 2 đơn vị; rơi nước chơi lại pha"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Nước tràn, phải quật ngửa trước khi cống vỡ",
+          "de_xuat": "Đồng hồ 60 giây"
+        }
+      ],
+      "roi": "trang_7"
+    },
+    {
+      "id": "ba_muoi_tam",
+      "man": "man5_am_muoi_tam",
+      "mau": 400,
+      "pha": [
+        {
+          "so": 1,
+          "mo_ta": "Đổi binh khí liên tục theo bộ mười tám thứ",
+          "ty_le_mau": 0.4,
+          "de_xuat": "Đổi mỗi 6 giây"
+        },
+        {
+          "so": 2,
+          "mo_ta": "Gọi hình bóng các học trò cũ",
+          "ty_le_mau": 0.3,
+          "de_xuat": "3 đợt; quật hình bóng +1 Tâm"
+        },
+        {
+          "so": 3,
+          "mo_ta": "Đấu tay không, cả vật lẫn quyền",
+          "ty_le_mau": 0.3
+        },
+        {
+          "so": 4,
+          "an": true,
+          "mo_ta": "Hổ Quy Sơn: chỉ hóa giải cho đến khi bà tự dừng tay; chỉ mở khi đủ điều kiện Truyền Quyền",
+          "de_xuat": "18 đòn, hóa giải đủ 12 thì bà dừng"
+        }
+      ]
+    }
+  ]
+}

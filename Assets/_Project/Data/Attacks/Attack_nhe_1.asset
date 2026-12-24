@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b431d35fcf1fc5d4b8a8db540bb23f73, type: 3}
+  m_Name: Attack_nhe_1
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.AttackDef
+  attackId: nhe_1
+  displayName: "\u0110\u1EA5m nh\u1EB9 1"
+  height: 1
+  deliveryKind: 0
+  damage: 4
+  knockbackSpeed: 2.5
+  hitstunSeconds: 0.22
+  isHeavy: 0
+  breaksGuard: 0
+  knocksDown: 0
+  hitstopFrames: 4
+  screenShakeIntensity: 0
+  startupFrames: 4
+  activeFrames: 3
+  recoveryFrames: 8
+  hitboxSize: {x: 1.1, y: 0.9}
+  hitboxOffset: {x: 0.95, y: 1.75}

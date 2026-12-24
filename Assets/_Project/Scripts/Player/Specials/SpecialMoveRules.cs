@@ -1,0 +1,33 @@
+namespace HacHo
+{
+    public enum SpecialMoveCheck
+    {
+        Ready = 0,
+        Locked = 1,
+        NotEnoughEnergy = 2
+    }
+
+    /// <summary>Pure rules for special moves (GDD v2 §7.2), covered by M2WeaponTests.</summary>
+    public static class SpecialMoveRules
+    {
+        public static SpecialMoveCheck Check(bool requiresUnlock, bool unlocked, bool canPay)
+        {
+            if (requiresUnlock && !unlocked) return SpecialMoveCheck.Locked;
+            return canPay ? SpecialMoveCheck.Ready : SpecialMoveCheck.NotEnoughEnergy;
+        }
+
+        /// <summary>
+        /// Direction pressed with I. Holding "back" turns Truong around at once, so a turn made within
+        /// <paramref name="turnGraceSeconds"/> toward the held side still counts as Back.
+        /// </summary>
+        public static SpecialMoveInput ResolveInput(float moveX, bool down, int facing, float secondsSinceTurn, float turnGraceSeconds)
+        {
+            if (down) return SpecialMoveInput.Down;
+            if (moveX > -0.5f && moveX < 0.5f) return SpecialMoveInput.Neutral;
+
+            int held = moveX > 0f ? 1 : -1;
+            if (held != facing) return SpecialMoveInput.Back;
+            return secondsSinceTurn <= turnGraceSeconds ? SpecialMoveInput.Back : SpecialMoveInput.Forward;
+        }
+    }
+}

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b487e328305ca8941a021c0ac0a56973, type: 3}
+  m_Name: man1_mo_dau
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.StorySequenceDef
+  id: man1_mo_dau
+  panels:
+  - id: man1_mo_dau_1
+    image: {fileID: 0}
+    captionKey: story.man1_mo_dau.1
+    minHoldSeconds: 0.8
+  - id: man1_mo_dau_2
+    image: {fileID: 0}
+    captionKey: story.man1_mo_dau.2
+    minHoldSeconds: 0.8
+  - id: man1_mo_dau_3
+    image: {fileID: 0}
+    captionKey: story.man1_mo_dau.3
+    minHoldSeconds: 0.8
+  allowSkip: 1

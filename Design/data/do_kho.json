@@ -1,0 +1,31 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_chot": "Ba mức Dễ, Thường, Khó; Dễ nới khung hóa giải và trống báo sớm hơn",
+  "trang_thai": "de_xuat",
+  "muc": {
+    "de": {
+      "khung_hoa_giai": 10,
+      "trong_bao_nam_giay": 0.6,
+      "cua_so_sap_nga_giay": 0.8,
+      "sat_thuong_dich": 0.6,
+      "dich_cung_luc": 3
+    },
+    "thuong": {
+      "khung_hoa_giai": 6,
+      "trong_bao_nam_giay": 0.4,
+      "cua_so_sap_nga_giay": 0.5,
+      "sat_thuong_dich": 1.0,
+      "dich_cung_luc": 4
+    },
+    "kho": {
+      "khung_hoa_giai": 4,
+      "trong_bao_nam_giay": 0.25,
+      "cua_so_sap_nga_giay": 0.35,
+      "sat_thuong_dich": 1.3,
+      "dich_cung_luc": 5
+    }
+  }
+}

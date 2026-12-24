@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ff68172165ac574899435c87270b760, type: 3}
+  m_Name: Breakable_sap_cho
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.BreakableDef
+  id: sap_cho
+  displayName: "S\u1EA1p ch\u1EE3"
+  hitPoints: 4
+  heavyHitWeight: 2
+  coinsMin: 8
+  coinsMax: 12
+  xoiChance: 0.3
+  hurtboxSize: {x: 2.2, y: 1.6}
+  hurtboxOffset: {x: 0, y: 0.8}

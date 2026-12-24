@@ -1,0 +1,73 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_chot": "9 trang trong 5 màn, mỗi trang mở một chiêu; trang đầu lấy lại ở bến sông sau trận Thủy Xà",
+  "trang_thai": "de_xuat",
+  "trang": [
+    {
+      "so": 1,
+      "chieu": "ho_xuat_son",
+      "man": "man2_ben_van",
+      "cach_lay": "Thắng Thủy Xà",
+      "co_dinh": true
+    },
+    {
+      "so": 2,
+      "chieu": "ho_vi_tao",
+      "man": "man2_ben_van",
+      "cach_lay": "Giấu dưới một sạp chợ",
+      "co_dinh": false
+    },
+    {
+      "so": 3,
+      "chieu": "ho_trao",
+      "man": "hoi_tuong_lam",
+      "cach_lay": "Bản Lam chép lén, Trường tìm thấy cuối hồi tưởng",
+      "co_dinh": true
+    },
+    {
+      "so": 4,
+      "chieu": "ho_khieu",
+      "man": "man3_con_muoi",
+      "cach_lay": "Dân chài giữ hộ, cứu họ thì nhận",
+      "co_dinh": false
+    },
+    {
+      "so": 5,
+      "chieu": "ho_phuc",
+      "man": "man3_con_muoi",
+      "cach_lay": "Trên xà kho muối",
+      "co_dinh": false
+    },
+    {
+      "so": 6,
+      "chieu": "ho_duoc_gian",
+      "man": "man4_cong_da",
+      "cach_lay": "Trên bè chuối",
+      "co_dinh": false
+    },
+    {
+      "so": 7,
+      "chieu": "ho_bao_son",
+      "man": "man4_cong_da",
+      "cach_lay": "Thắng Đô Sắt",
+      "co_dinh": true
+    },
+    {
+      "so": 8,
+      "chieu": "hac_ho_lien_hoan",
+      "man": "man5_am_muoi_tam",
+      "cach_lay": "Giấu trong hang",
+      "co_dinh": false
+    },
+    {
+      "so": 9,
+      "chieu": "ho_quy_son",
+      "man": "man5_am_muoi_tam",
+      "cach_lay": "Lam trao lại trước trận cuối nếu Tâm cao",
+      "co_dinh": false
+    }
+  ]
+}

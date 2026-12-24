@@ -1,0 +1,108 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_luat": "Mọi nhân vật hư cấu, không họ, không tuổi, không theo người thật (chốt)",
+  "nhan_vat": [
+    {
+      "id": "truong",
+      "ten": "Trường",
+      "phe": "chinh",
+      "vai_tro": "Nhân vật chính, cháu ông Hắc Hổ, đô vật trẻ của làng",
+      "choi_duoc": true,
+      "mau": 100,
+      "mau_trang_thai": "de_xuat",
+      "cao_px": 48,
+      "trang_thai": "chot"
+    },
+    {
+      "id": "lam",
+      "ten": "Lam",
+      "phe": "chinh",
+      "vai_tro": "Em gái Trường, tự đi theo Thập Bát Môn",
+      "choi_duoc": true,
+      "choi_o": [
+        "hoi_tuong_lam"
+      ],
+      "binh_khi": "song_kiem",
+      "mau": 70,
+      "mau_trang_thai": "de_xuat",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "ong_hac_ho",
+      "ten": "Ông Hắc Hổ",
+      "phe": "chinh",
+      "vai_tro": "Ông của hai anh em, đô vật già giữ quyền phổ; chỉ có trong cảnh kể, hồi tưởng, màn nghỉ",
+      "choi_duoc": false,
+      "trang_thai": "chot"
+    },
+    {
+      "id": "chu_kep_trong",
+      "ten": "Chú Kép Trống",
+      "phe": "chinh",
+      "vai_tro": "Tay trống phường chèo; đi theo vài đoạn, nhịp trống tăng sức",
+      "choi_duoc": false,
+      "trang_thai": "chot"
+    },
+    {
+      "id": "ba_lang",
+      "ten": "Bà Lang",
+      "phe": "chinh",
+      "vai_tro": "Thầy thuốc nam ở chợ phiên: hồi máu, bán thuốc, chỉ đường",
+      "choi_duoc": false,
+      "trang_thai": "chot"
+    },
+    {
+      "id": "dan_chai_ca_kheo",
+      "ten": "Dân chài đi cà kheo",
+      "phe": "chinh",
+      "vai_tro": "Giúp Trường ở màn 3",
+      "choi_duoc": false,
+      "trang_thai": "chot"
+    },
+    {
+      "id": "ba_muoi_tam",
+      "ten": "Bà Mười Tám",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Thủ lĩnh, học trò cũ bị đuổi vì lệ đơn truyền; trùm cuối",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "ga_dau_linh",
+      "ten": "Gã Đầu Lĩnh",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Cầm đầu toán phá hội; trùm màn 1",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "thuy_xa",
+      "ten": "Thủy Xà",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Trùm bến sông",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "lao_ca_kheo",
+      "ten": "Lão Cà Kheo",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Trùm bãi muối",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "do_sat",
+      "ten": "Đô Sắt",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Đô vật to lớn giữ cống đá",
+      "trang_thai": "chot"
+    },
+    {
+      "id": "linh_bong",
+      "ten": "Lính Bóng",
+      "phe": "thap_bat_mon",
+      "vai_tro": "Lính thường, nhiều biến thể",
+      "trang_thai": "chot"
+    }
+  ]
+}

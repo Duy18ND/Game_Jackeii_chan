@@ -1,0 +1,138 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_luat": "Địa danh hư cấu. Không đánh trong nơi thờ tự (chốt).",
+  "man": [
+    {
+      "id": "man1_ha_de",
+      "so": 1,
+      "ten": "Làng Hạ Đê ngày hội",
+      "noi": "Sân đình (ngoài sân), sới vật, ruộng bùn, đường đê",
+      "net_rieng": "Keo vật thờ, trò cướp cầu bùn, đám phá hội",
+      "trum": [
+        "ga_dau_linh"
+      ],
+      "ban_dau": true,
+      "scene": "Man1_HaDe",
+      "phut_de_xuat": 15,
+      "doan_de_xuat": [
+        "1a keo vật thờ (hướng dẫn)",
+        "1b thi vật trai làng",
+        "1c cướp cầu bùn 2 phút",
+        "1d đường làng: 3 đoạn khóa",
+        "1e đường đê: 2 đoạn khóa, cứu 2 dân làng, sới phụ",
+        "1f trùm Gã Đầu Lĩnh"
+      ],
+      "tro_phu": {
+        "id": "cuop_cau_bun",
+        "phut": 2,
+        "trang_thai": "chot",
+        "luat_trang_thai": "de_xuat"
+      }
+    },
+    {
+      "id": "man2_ben_van",
+      "so": 2,
+      "ten": "Bến Vạn và chợ phiên",
+      "noi": "Bến sông, thuyền nan, sạp chợ",
+      "net_rieng": "Đánh trên thuyền chòng chành, nhặt đồ ở sạp",
+      "trum": [
+        "thuy_xa"
+      ],
+      "ban_dau": true,
+      "scene": "Man2_BenVan",
+      "phut_de_xuat": 12,
+      "doan_de_xuat": [
+        "2a chợ phiên",
+        "2b sạp Bà Lang (trang 2)",
+        "2c cầu tre ra bến",
+        "2d thuyền nan nối nhau",
+        "2e trùm Thủy Xà"
+      ],
+      "thuyen": {
+        "trang_thai": "de_xuat",
+        "goc_max": 15,
+        "goc_truot": 12,
+        "roi_nuoc_mat_mau": 10
+      }
+    },
+    {
+      "id": "hoi_tuong_lam",
+      "so": null,
+      "ten": "Hồi tưởng của Lam",
+      "noi": "Sân nhà, bờ ao",
+      "net_rieng": "Chơi bằng Lam, song kiếm (kiếm gỗ: đề xuất)",
+      "trum": [],
+      "ban_dau": true,
+      "scene": "HoiTuong_Lam",
+      "phut_de_xuat": 6,
+      "doan_de_xuat": [
+        "HT-a cảnh kể",
+        "HT-b tập với hình nộm",
+        "HT-c thử thách tự đặt",
+        "HT-d ông bắt gặp (trang 3)"
+      ]
+    },
+    {
+      "id": "man3_con_muoi",
+      "so": 3,
+      "ten": "Cồn Muối",
+      "noi": "Ruộng muối, rừng sú vẹt, kho muối cũ",
+      "net_rieng": "Thủy triều đổi đường; dân chài đi cà kheo giúp",
+      "trum": [
+        "lao_ca_kheo",
+        "lam_boss"
+      ],
+      "ban_dau": true,
+      "scene": "Man3_ConMuoi",
+      "phut_de_xuat": 15,
+      "doan_de_xuat": [
+        "3a ruộng muối",
+        "3b rừng sú vẹt (thủy triều)",
+        "3c lều chài (trang 4)",
+        "3d trùm Lão Cà Kheo",
+        "3e kho muối (trang 5)",
+        "3f trận với Lam"
+      ],
+      "thuy_trieu": {
+        "trang_thai": "de_xuat",
+        "doi_moi_giay": 40,
+        "bao_truoc_giay": 5
+      }
+    },
+    {
+      "id": "man4_cong_da",
+      "so": 4,
+      "ten": "Đêm lũ ở Cống Đá",
+      "noi": "Thân đê dưới mưa, bè chuối, cống đá",
+      "net_rieng": "Nước dâng đuổi phía sau; chạy và đóng cửa cống",
+      "trum": [
+        "do_sat"
+      ],
+      "ban_dau": false,
+      "scene": "Man4_CongDa"
+    },
+    {
+      "id": "man5_am_muoi_tam",
+      "so": 5,
+      "ten": "Am Mười Tám",
+      "noi": "Hang đá vôi, sông ngầm, am trên đỉnh",
+      "net_rieng": "Mười tám thứ binh khí; chọn kết cục",
+      "trum": [
+        "ba_muoi_tam"
+      ],
+      "ban_dau": false,
+      "scene": "Man5_AmMuoiTam"
+    }
+  ],
+  "thu_tu_choi": [
+    "man1_ha_de",
+    "man2_ben_van",
+    "hoi_tuong_lam",
+    "man3_con_muoi",
+    "man4_cong_da",
+    "man5_am_muoi_tam"
+  ]
+}

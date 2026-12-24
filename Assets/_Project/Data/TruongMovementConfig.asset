@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdb9709ce747af941b4f51f3450ef4f9, type: 3}
+  m_Name: TruongMovementConfig
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.MovementConfig
+  moveSpeed: 4
+  mudSpeedMultiplier: 0.6
+  jumpHeight: 2.5
+  timeToJumpApex: 0.35
+  maxFallSpeed: 20
+  coyoteTime: 0.08
+  jumpBufferTime: 0.1
+  standingWidth: 1
+  standingHeight: 3
+  crouchHeightRatio: 0.6
+  crouchMoveMultiplier: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 64
+  skinWidth: 0.02

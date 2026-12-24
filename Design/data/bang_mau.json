@@ -1,0 +1,53 @@
+{
+  "_ghi_chu": "Bảng màu đề xuất trong concept (đã duyệt cùng concept). 8 màu gốc; khi vẽ sprite thật có thể thêm sắc độ trung gian, hỏi người dùng.",
+  "mau": [
+    {
+      "id": "den_than",
+      "ten": "Đen than",
+      "hex": "#1E1B18",
+      "dung_cho": "Viền, bóng"
+    },
+    {
+      "id": "do_son",
+      "ten": "Đỏ son",
+      "hex": "#B5452A",
+      "dung_cho": "Hiệu ứng chiêu, cờ hội"
+    },
+    {
+      "id": "nau_dat",
+      "ten": "Nâu đất",
+      "hex": "#A4553A",
+      "dung_cho": "Áo cánh, mái ngói"
+    },
+    {
+      "id": "vang_hoa_hoe",
+      "ten": "Vàng hoa hòe",
+      "hex": "#D9A441",
+      "dung_cho": "Ánh nắng, chữ, phần thưởng"
+    },
+    {
+      "id": "xanh_cham",
+      "ten": "Xanh chàm",
+      "hex": "#2F4A6B",
+      "dung_cho": "Đêm, nước lũ"
+    },
+    {
+      "id": "xanh_la",
+      "ten": "Xanh lá",
+      "hex": "#5E7A3A",
+      "dung_cho": "Đồng chiêm, tre"
+    },
+    {
+      "id": "nau_bun",
+      "ten": "Nâu bùn",
+      "hex": "#7A5236",
+      "dung_cho": "Ruộng bùn, thân đê"
+    },
+    {
+      "id": "trang_diep",
+      "ten": "Trắng điệp",
+      "hex": "#EFE6D2",
+      "dung_cho": "Giấy, ruộng muối, nền chữ"
+    }
+  ]
+}

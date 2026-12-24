@@ -1,0 +1,60 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "trang_thai": "chot",
+  "_nguon": "Bốn nhịp trống hội vật (Culture Trip); có biểu tượng nhỏ cho người tắt tiếng",
+  "tin_hieu": [
+    {
+      "id": "vao_the",
+      "ten": "Trống nhanh",
+      "nghia": "Đã vào thế vật"
+    },
+    {
+      "id": "qua_nguy",
+      "ten": "Trống chậm",
+      "nghia": "Vừa thoát bị quật, qua nguy"
+    },
+    {
+      "id": "sap_nga",
+      "ten": "Trống dồn",
+      "nghia": "Cửa sổ bấm hướng để quật hoặc thoát"
+    },
+    {
+      "id": "phan_thang_bai",
+      "ten": "Một tiếng",
+      "nghia": "Keo vật xong"
+    }
+  ],
+  "nhip_cheo_chu_kep": [
+    {
+      "id": "nhip_hoi",
+      "tac_dung": "Tăng tốc độ đánh",
+      "so": {
+        "toc_do_don": 1.2,
+        "giay": 15
+      },
+      "so_trang_thai": "de_xuat"
+    },
+    {
+      "id": "nhip_don",
+      "tac_dung": "Tăng sức vật",
+      "so": {
+        "loi_the_giang_co": 1.3,
+        "cua_so_sap_nga_them_giay": 0.15,
+        "giay": 15
+      },
+      "so_trang_thai": "de_xuat"
+    },
+    {
+      "id": "nhip_lang",
+      "tac_dung": "Hồi nội khí",
+      "so": {
+        "noi_khi_moi_giay": 10,
+        "giay": 10
+      },
+      "so_trang_thai": "de_xuat"
+    }
+  ]
+}

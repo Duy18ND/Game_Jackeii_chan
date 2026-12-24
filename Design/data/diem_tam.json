@@ -1,0 +1,37 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "luat": {
+    "trang_thai": "chot",
+    "tang": [
+      "quật ngửa để tha",
+      "cứu dân làng",
+      "không đánh kẻ đã chịu thua"
+    ],
+    "giam": [
+      "đánh quá tay"
+    ],
+    "danh_guc_thuong": "không cộng",
+    "an": true
+  },
+  "so": {
+    "trang_thai": "de_xuat",
+    "bat_dau": 50,
+    "min": 0,
+    "max": 100,
+    "quat_nguoi_tha_linh": 2,
+    "quat_nguoi_tha_trum": 5,
+    "cuu_dan_lang": 4,
+    "de_yen_ke_chiu_thua": 1,
+    "danh_ke_dang_quy": -5,
+    "danh_trung_dan_lang": -3,
+    "quat_hinh_bong_hoc_tro": 1
+  },
+  "nguong": {
+    "trang_thai": "de_xuat",
+    "thap_duoi": 40,
+    "cao_tu": 70
+  }
+}

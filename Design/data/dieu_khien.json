@@ -1,0 +1,119 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "hanh_dong": [
+    {
+      "id": "Move",
+      "viec": "Đi trái, phải",
+      "ban_phim": [
+        "A",
+        "D"
+      ],
+      "tay_cam": "Cần trái / D-pad"
+    },
+    {
+      "id": "Jump",
+      "viec": "Nhảy",
+      "ban_phim": [
+        "W"
+      ],
+      "tay_cam": "A (nam)"
+    },
+    {
+      "id": "Crouch",
+      "viec": "Ngồi, hạ thấp",
+      "ban_phim": [
+        "S"
+      ],
+      "tay_cam": "Cần trái xuống"
+    },
+    {
+      "id": "LightAttack",
+      "viec": "Đòn nhẹ",
+      "ban_phim": [
+        "J"
+      ],
+      "tay_cam": "X (tây)"
+    },
+    {
+      "id": "HeavyAttack",
+      "viec": "Đòn nặng",
+      "ban_phim": [
+        "K"
+      ],
+      "tay_cam": "Y (bắc)"
+    },
+    {
+      "id": "Guard",
+      "viec": "Đỡ; bấm đúng lúc là hóa giải",
+      "ban_phim": [
+        "L"
+      ],
+      "tay_cam": "RB"
+    },
+    {
+      "id": "Special",
+      "viec": "Chiêu đặc biệt, tốn nội khí",
+      "ban_phim": [
+        "I"
+      ],
+      "tay_cam": "RT"
+    },
+    {
+      "id": "Grab",
+      "viec": "Nắm, vào thế vật",
+      "ban_phim": [
+        "O"
+      ],
+      "tay_cam": "B (đông)"
+    },
+    {
+      "id": "SwitchStance",
+      "viec": "Đổi thế tấn",
+      "ban_phim": [
+        "U"
+      ],
+      "tay_cam": "LB"
+    },
+    {
+      "id": "WeaponPrev",
+      "viec": "Binh khí trước",
+      "ban_phim": [
+        "Q"
+      ],
+      "tay_cam": "LT + cần trái sang trái"
+    },
+    {
+      "id": "WeaponNext",
+      "viec": "Binh khí sau",
+      "ban_phim": [
+        "E"
+      ],
+      "tay_cam": "LT + cần trái sang phải"
+    },
+    {
+      "id": "Pause",
+      "viec": "Tạm dừng",
+      "ban_phim": [
+        "Esc"
+      ],
+      "tay_cam": "Start"
+    },
+    {
+      "id": "Confirm",
+      "viec": "Chọn, lật tranh kể",
+      "ban_phim": [
+        "Enter",
+        "J"
+      ],
+      "tay_cam": "A"
+    }
+  ],
+  "trang_thai": {
+    "ban_phim": "chot (trừ Pause, Confirm: đề xuất)",
+    "tay_cam": "de_xuat",
+    "ten_hanh_dong": "de_xuat"
+  }
+}

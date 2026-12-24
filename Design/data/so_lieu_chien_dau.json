@@ -1,0 +1,118 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "trang_thai": "de_xuat",
+  "khung_hinh_moi_giay": 60,
+  "di_chuyen": {
+    "toc_do_di": 4.0,
+    "nhay_cao": 2.5,
+    "thoi_gian_len_dinh": 0.35,
+    "ngoi_hitbox": 0.6,
+    "bun_cham": 0.4
+  },
+  "don": [
+    {
+      "id": "nhe_1",
+      "sat_thuong": 4,
+      "khoi": 4,
+      "ra_don": 3,
+      "hoi": 8
+    },
+    {
+      "id": "nhe_2",
+      "sat_thuong": 4,
+      "khoi": 4,
+      "ra_don": 3,
+      "hoi": 9
+    },
+    {
+      "id": "nhe_3",
+      "sat_thuong": 6,
+      "khoi": 6,
+      "ra_don": 3,
+      "hoi": 14,
+      "day_lui": true
+    },
+    {
+      "id": "nang",
+      "sat_thuong": 12,
+      "khoi": 14,
+      "ra_don": 4,
+      "hoi": 18,
+      "pha_do": true
+    },
+    {
+      "id": "nang_ket_chuoi",
+      "sat_thuong": 10,
+      "khoi": 10,
+      "ra_don": 4,
+      "hoi": 16,
+      "choang_giay": 0.8
+    }
+  ],
+  "don_nhu": {
+    "huy_trong_khung": 8,
+    "dich_mo_the_giay": 0.5,
+    "_chot": "K rồi hủy bằng L"
+  },
+  "do": {
+    "giam_sat_thuong": 0.8,
+    "suc_do_don_nang": 5,
+    "vo_do_choang_giay": 1.0
+  },
+  "hoa_giai": {
+    "_chot": "khoảng 0,1 giây; mức Dễ nới khung",
+    "khung": {
+      "de": 10,
+      "thuong": 6,
+      "kho": 4
+    },
+    "dich_mat_the_giay": 0.6
+  },
+  "noi_khi": {
+    "_chot": "vạch 3 đoạn, đầy khi đỡ đúng và vật thành công",
+    "diem_moi_doan": 100,
+    "so_doan": 3,
+    "hoa_giai": 35,
+    "do_thuong": 5,
+    "thang_vat": 60,
+    "don_thuong": 0
+  },
+  "the_vat": {
+    "tam_nam": 0.8,
+    "giang_co_giay": [
+      1.0,
+      2.0
+    ],
+    "cua_so_sap_nga_giay": {
+      "de": 0.8,
+      "thuong": 0.5,
+      "kho": 0.35
+    },
+    "bao_dich_sap_nam_giay": {
+      "de": 0.6,
+      "thuong": 0.4,
+      "kho": 0.25
+    }
+  },
+  "the_tan": {
+    "_chot": "thấp vững để vật, trung bình để đánh, một chân để đá và né",
+    "thap": {
+      "toc_do_di": 0.7,
+      "vao_the_vat_nhanh": true
+    },
+    "trung_binh": {},
+    "mot_chan": {
+      "da_xa": true,
+      "de_bi_quat": true
+    }
+  },
+  "sat_thuong_dich_theo_do_kho": {
+    "de": 0.6,
+    "thuong": 1.0,
+    "kho": 1.3
+  },
+  "chet": "Chơi lại từ đầu đoạn khóa hoặc đầu pha trùm"
+}

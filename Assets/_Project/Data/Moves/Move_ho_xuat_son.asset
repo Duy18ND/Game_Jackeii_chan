@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29455cd83ae546c4ca20226d88180c87, type: 3}
+  m_Name: Move_ho_xuat_son
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.SpecialMoveDef
+  moveId: ho_xuat_son
+  displayName: "H\u1ED5 Xu\u1EA5t S\u01A1n"
+  costSegments: 1
+  requiresUnlock: 1
+  unlockPageId: trang_1
+  input: 0
+  attack: {fileID: 11400000, guid: 75836a19eb6eb1c4cb5b139564e70d4d, type: 2}
+  lungeSpeed: 7

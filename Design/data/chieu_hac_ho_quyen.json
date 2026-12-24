@@ -1,0 +1,131 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "_luat": "Tên chiêu hư cấu. Mỗi trang quyền phổ mở một chiêu (chốt). Bản đầu có 5 trong 9 chiêu (chốt); chọn chiêu 1-5 là đề xuất.",
+  "chieu": [
+    {
+      "id": "ho_xuat_son",
+      "so": 1,
+      "ten": "Hổ Xuất Sơn",
+      "mo_ta": "Lao tới đấm thẳng, mở đầu chuỗi đòn",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "I (đứng, tấn trung bình)",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 1,
+      "co_trong_ban_dau": true
+    },
+    {
+      "id": "ho_vi_tao",
+      "so": 2,
+      "ten": "Hổ Vĩ Tảo",
+      "mo_ta": "Quét chân thấp như đuôi hổ, dùng đòn chân của vật",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "S + I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 2,
+      "co_trong_ban_dau": true
+    },
+    {
+      "id": "ho_trao",
+      "so": 3,
+      "ten": "Hổ Trảo",
+      "mo_ta": "Tay trảo đánh vào điểm yếu, phá thế đỡ",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Tiến + I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 3,
+      "co_trong_ban_dau": true
+    },
+    {
+      "id": "ho_khieu",
+      "so": 4,
+      "ten": "Hổ Khiếu",
+      "mo_ta": "Hét dồn nội khí, đẩy lùi đám đông",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Lùi + I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 4,
+      "co_trong_ban_dau": true
+    },
+    {
+      "id": "ho_phuc",
+      "so": 5,
+      "ten": "Hổ Phục",
+      "mo_ta": "Hạ thấp né đòn cao rồi phản đòn ngay",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Hóa giải đòn cao rồi bấm I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 0,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 5,
+      "co_trong_ban_dau": true
+    },
+    {
+      "id": "ho_duoc_gian",
+      "so": 6,
+      "ten": "Hổ Dược Giản",
+      "mo_ta": "Nhảy qua mương, đạp từ trên xuống",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Trên không + I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 6,
+      "co_trong_ban_dau": false
+    },
+    {
+      "id": "ho_bao_son",
+      "so": 7,
+      "ten": "Hổ Bão Sơn",
+      "mo_ta": "Ôm khóa sau, nhấc bổng rồi quật ngửa",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Trong thế vật khi trống dồn, bấm I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 1,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 7,
+      "co_trong_ban_dau": false
+    },
+    {
+      "id": "hac_ho_lien_hoan",
+      "so": 8,
+      "ten": "Hắc Hổ Liên Hoàn",
+      "mo_ta": "Chuỗi đòn dài, tốn hai vạch nội khí",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Tấn thấp + I",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 2,
+      "noi_khi_trang_thai": "chot",
+      "trang_mo": 8,
+      "co_trong_ban_dau": false
+    },
+    {
+      "id": "ho_quy_son",
+      "so": 9,
+      "ten": "Hổ Quy Sơn",
+      "mo_ta": "Chỉ hóa giải, không ra đòn; chiêu của kết cục Truyền Quyền",
+      "mo_ta_trang_thai": "chot",
+      "cach_bam": "Tự kích hoạt ở pha ẩn trận cuối; chỉ L",
+      "cach_bam_trang_thai": "de_xuat",
+      "noi_khi_vach": 0,
+      "noi_khi_trang_thai": "de_xuat",
+      "trang_mo": 9,
+      "co_trong_ban_dau": false
+    }
+  ],
+  "don_vat": {
+    "ten": "Lấm Lưng Trắng Bụng",
+    "mo_ta": "Đòn kết thúc khi quật ngửa đối thủ",
+    "trang_thai": "chot"
+  }
+}

@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: a6576c09d13d6464794b678a197d4619
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4499682324155003483
+    second: man1_ruong_bun_xa_0
+  - first:
+      213: 4096069706024982460
+    second: man1_ruong_bun_xa_1
+  - first:
+      213: -7639140667493117832
+    second: man1_ruong_bun_xa_2
+  - first:
+      213: -1036962977933293419
+    second: man1_ruong_bun_xa_3
+  - first:
+      213: -4787999950012405997
+    second: man1_ruong_bun_xa_4
+  - first:
+      213: -6792668731793867010
+    second: man1_ruong_bun_xa_5
+  - first:
+      213: 8754741668616045117
+    second: man1_ruong_bun_xa_6
+  - first:
+      213: 7202964360592854392
+    second: man1_ruong_bun_xa_7
+  - first:
+      213: -7264497090336175898
+    second: man1_ruong_bun_xa_8
+  - first:
+      213: -4364140176860493451
+    second: man1_ruong_bun_xa_9
+  - first:
+      213: 2654687416053468705
+    second: man1_ruong_bun_xa_10
+  - first:
+      213: -3410730487000869916
+    second: man1_ruong_bun_xa_11
+  - first:
+      213: 8370468354196639181
+    second: man1_ruong_bun_xa_12
+  - first:
+      213: 1328882186457930000
+    second: man1_ruong_bun_xa_13
+  - first:
+      213: -7705915835957856825
+    second: man1_ruong_bun_xa_14
+  - first:
+      213: -1375821564988687972
+    second: man1_ruong_bun_xa_15
+  - first:
+      213: 318525941732080701
+    second: man1_ruong_bun_xa_16
+  - first:
+      213: -2913943217578526271
+    second: man1_ruong_bun_xa_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 7
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 45
+        width: 43
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52fc55cb35127e30800000000000000
+      internalID: 4499682324155003483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 46
+        width: 95
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb79bda12b928d830800000000000000
+      internalID: 4096069706024982460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_2
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 122
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87015dc69025cf590800000000000000
+      internalID: -7639140667493117832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_3
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 45
+        width: 110
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5980e076aa7fb91f0800000000000000
+      internalID: -1036962977933293419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_4
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 46
+        width: 79
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3172ce2d96b9d8db0800000000000000
+      internalID: -4787999950012405997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_5
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 120
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efef58c07c79bb1a0800000000000000
+      internalID: -6792668731793867010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_6
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 111
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d328b2ab9271f7970800000000000000
+      internalID: 8754741668616045117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_7
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 107
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d8fea4ce116f360800000000000000
+      internalID: 7202964360592854392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_8
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 90
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e847a2a2625f2b90800000000000000
+      internalID: -7264497090336175898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_9
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 91
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5794830a1a57f63c0800000000000000
+      internalID: -4364140176860493451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_10
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 89
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e0197c32857d420800000000000000
+      internalID: 2654687416053468705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_11
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 85
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3d7b161b6aaa0d0800000000000000
+      internalID: -3410730487000869916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_12
+      rect:
+        serializedVersion: 2
+        x: 184
+        y: 86
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd0a879e90e92470800000000000000
+      internalID: 8370468354196639181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_13
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 50
+        width: 37
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0195b20de43217210800000000000000
+      internalID: 1328882186457930000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_14
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 83
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5bca8ff561f0590800000000000000
+      internalID: -7705915835957856825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_15
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 77
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c99f688739918ece0800000000000000
+      internalID: -1375821564988687972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_16
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 76
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3cffa808a1ab6400800000000000000
+      internalID: 318525941732080701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: man1_ruong_bun_xa_17
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 70
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9b29415189f87d0800000000000000
+      internalID: -2913943217578526271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      man1_ruong_bun_xa_0: 4499682324155003483
+      man1_ruong_bun_xa_1: 4096069706024982460
+      man1_ruong_bun_xa_10: 2654687416053468705
+      man1_ruong_bun_xa_11: -3410730487000869916
+      man1_ruong_bun_xa_12: 8370468354196639181
+      man1_ruong_bun_xa_13: 1328882186457930000
+      man1_ruong_bun_xa_14: -7705915835957856825
+      man1_ruong_bun_xa_15: -1375821564988687972
+      man1_ruong_bun_xa_16: 318525941732080701
+      man1_ruong_bun_xa_17: -2913943217578526271
+      man1_ruong_bun_xa_2: -7639140667493117832
+      man1_ruong_bun_xa_3: -1036962977933293419
+      man1_ruong_bun_xa_4: -4787999950012405997
+      man1_ruong_bun_xa_5: -6792668731793867010
+      man1_ruong_bun_xa_6: 8754741668616045117
+      man1_ruong_bun_xa_7: 7202964360592854392
+      man1_ruong_bun_xa_8: -7264497090336175898
+      man1_ruong_bun_xa_9: -4364140176860493451
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

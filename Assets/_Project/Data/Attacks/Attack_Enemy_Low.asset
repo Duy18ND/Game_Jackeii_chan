@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b431d35fcf1fc5d4b8a8db540bb23f73, type: 3}
+  m_Name: Attack_Enemy_Low
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.AttackDef
+  attackId: dich_quet_thap
+  displayName: "\u0110\u1ECBch qu\xE9t (Th\u1EA5p)"
+  height: 2
+  damage: 10
+  knockbackSpeed: 4.5
+  hitstunSeconds: 0.35
+  isHeavy: 0
+  breaksGuard: 0
+  knocksDown: 1
+  hitstopFrames: 4
+  screenShakeIntensity: 0
+  startupFrames: 24
+  activeFrames: 4
+  recoveryFrames: 18
+  hitboxSize: {x: 1.35, y: 0.65}
+  hitboxOffset: {x: 1.05, y: 0.55}

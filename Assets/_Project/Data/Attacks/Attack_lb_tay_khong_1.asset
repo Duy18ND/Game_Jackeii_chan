@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b431d35fcf1fc5d4b8a8db540bb23f73, type: 3}
+  m_Name: Attack_lb_tay_khong_1
+  m_EditorClassIdentifier: HacHo.Runtime::HacHo.AttackDef
+  attackId: lb_dam_1
+  displayName: "L\xEDnh B\xF3ng \u0111\u1EA5m 1 (Gi\u1EEFa)"
+  height: 1
+  deliveryKind: 0
+  damage: 6
+  knockbackSpeed: 3.2
+  hitstunSeconds: 0.22
+  isHeavy: 0
+  breaksGuard: 0
+  knocksDown: 0
+  hitstopFrames: 4
+  screenShakeIntensity: 0
+  startupFrames: 16
+  activeFrames: 4
+  recoveryFrames: 12
+  hitboxSize: {x: 1.1, y: 0.9}
+  hitboxOffset: {x: 0.95, y: 1.7}

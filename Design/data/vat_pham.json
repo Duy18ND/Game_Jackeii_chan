@@ -1,0 +1,32 @@
+{
+  "_ghi_chu": {
+    "chot": "lấy từ concept đã duyệt, không tự đổi",
+    "de_xuat": "Claude đề xuất, chưa chốt; để trong ScriptableObject và chỉnh khi chơi thử"
+  },
+  "trang_thai": "de_xuat",
+  "_chot": "Thuốc nam của Bà Lang hồi máu và tăng nội khí tạm thời",
+  "vat_pham": [
+    {
+      "id": "thuoc_hoi_mau",
+      "ten": "Thuốc hồi",
+      "tac_dung": "Hồi 40 máu",
+      "mang_toi_da": 2
+    },
+    {
+      "id": "thuoc_khi",
+      "ten": "Thuốc khí",
+      "tac_dung": "Đầy 1 vạch nội khí, nội khí tăng nhanh 50% trong 30 giây",
+      "mang_toi_da": 2
+    },
+    {
+      "id": "xoi",
+      "ten": "Gói xôi",
+      "tac_dung": "Hồi 15 máu, dùng ngay khi nhặt"
+    },
+    {
+      "id": "dong_tien",
+      "ten": "Đồng tiền",
+      "tac_dung": "Mua thuốc ở Bà Lang"
+    }
+  ]
+}
