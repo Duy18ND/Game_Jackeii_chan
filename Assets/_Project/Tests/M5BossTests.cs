@@ -137,6 +137,14 @@ namespace HacHo.Tests
         }
 
         [Test]
+        public void Arena_LeftWallLeavesNoWaterBetweenItAndTruongsBoat()
+        {
+            const float wallHalf = 0.5f; // M5BossBuilder.WallThickness / 2
+            Assert.AreEqual(ThuyXaArenaLayout.TruongBoatMinX, ThuyXaArenaLayout.LeftWallX + wallHalf, 0.001f);
+            Assert.GreaterOrEqual(ThuyXaArenaLayout.LeftWallX, -12f, "wall stays on the locked screen");
+        }
+
+        [Test]
         public void Chains_ReachAllOfTruongsBoat_FromTheBossBoat()
         {
             float farthest = ThuyXaArenaLayout.BossHomeX - ThuyXaArenaLayout.TruongBoatMinX;

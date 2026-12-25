@@ -20,5 +20,10 @@ namespace HacHo
         public const float TruongBoatMinX = TruongBoatX - TruongBoatWidth * 0.5f;
         public const float TruongBoatMaxX = TruongBoatX + TruongBoatWidth * 0.5f;
         public const float Gap = BossBoatX - BossBoatWidth * 0.5f - TruongBoatMaxX;
+        /// <summary>
+        /// The 1-unit left wall ends flush with Truong's boat: water left of it could put him back on the previous
+        /// platform, outside the locked arena, with no way in again.
+        /// </summary>
+        public const float LeftWallX = TruongBoatMinX - 0.5f;
     }
 }

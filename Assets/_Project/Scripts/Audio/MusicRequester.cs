@@ -14,6 +14,7 @@ namespace HacHo
         [SerializeField] private HealthComponent boss;
 
         private MusicPlayer _player;
+        private Collider2D _bossHurtbox;
 
         public void Configure(MusicId musicId, CombatArenaSection combatSection, ArenaSection section, HealthComponent bossHealth = null)
         {
@@ -26,7 +27,14 @@ namespace HacHo
         private bool Wanted =>
             (combatArena != null && combatArena.IsActive)
             || (arena != null && arena.IsActive)
-            || (boss != null && boss.isActiveAndEnabled && !boss.IsDead && boss.CurrentHealth < boss.MaxHealth);
+            || (boss != null && boss.isActiveAndEnabled && !boss.IsDead && boss.CurrentHealth < boss.MaxHealth
+                && (_bossHurtbox == null || _bossHurtbox.enabled)); // a spared boss kneels, wounded, untouchable
+
+        private void Start()
+        {
+            Hurtbox2D hurtbox = boss != null ? boss.GetComponentInChildren<Hurtbox2D>(true) : null;
+            if (hurtbox != null) _bossHurtbox = hurtbox.GetComponent<Collider2D>();
+        }
 
         private void Update()
         {

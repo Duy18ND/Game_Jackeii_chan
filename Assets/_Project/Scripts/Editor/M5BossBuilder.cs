@@ -115,7 +115,7 @@ namespace HacHo.Editor
             BoatRow2D water = AddWater(arena, sprite, boatConfig, new[] { truongBoat, bossBoat },
                 centerX + ThuyXaArenaLayout.WaterMinX, centerX + ThuyXaArenaLayout.WaterMaxX, deckY);
 
-            BoxCollider2D leftWall = CreateWall("ArenaWall_Left", arena.transform, -ThuyXaArenaLayout.WallX);
+            BoxCollider2D leftWall = CreateWall("ArenaWall_Left", arena.transform, ThuyXaArenaLayout.LeftWallX);
             BoxCollider2D rightWall = CreateWall("ArenaWall_Right", arena.transform, ThuyXaArenaLayout.WallX);
 
             float homeX = centerX + ThuyXaArenaLayout.BossHomeX;

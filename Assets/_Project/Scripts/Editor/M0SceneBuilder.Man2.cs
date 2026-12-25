@@ -51,7 +51,8 @@ namespace HacHo.Editor
             BuildCheckpoint(core, 74f, Man2, "man2_khu2_dau");
             M5QuestBuilder.BuildHerbQuestInto(content, 80f, 0f, new[] { -68f, -40f, 28f, 62f, 98f });
             M3RestBuilder.BuildShopInto(content, 87f, 0f, true);
-            CreatePlatform("SapHang", env, core.sprite, new Vector2(97f, 1.6f), new Vector2(5f, 0.5f));
+            // Scenery only: a solid roof this low leaves no room for Truong (3 tall, cannot walk crouched) to reach the page.
+            CreateSolidBox("SapHang", env, core.sprite, new Vector2(97f, 3.5f), new Vector2(5f, 0.5f), DongHoPalette.NauBun, -1, 0, false);
             M3CompanionBuilder.BuildPagePickupInto(content, 97f, 2);
             CombatArenaSection twinKnives = M5QuestBuilder.BuildDaoDoiInto(content, 122f, core.cam, core.player);
             SaveWhenCleared(twinKnives, Man2, "man2_khu2_cuoi", 132f);
