@@ -16,7 +16,11 @@ namespace HacHo
         Grappled = 8,
         SurrenderedKneeling = 9,
         Fleeing = 10,
-        Dead = 11
+        Dead = 11,
+        /// <summary>Sub-boss resting after its pattern: open to hits and grabs.</summary>
+        Breathing = 12,
+        /// <summary>Sub-boss thrown while still too healthy to lose.</summary>
+        KnockedDown = 13
     }
 
     /// <summary>
@@ -30,7 +34,8 @@ namespace HacHo
     /// </summary>
     [RequireComponent(typeof(FighterMotor))]
     [RequireComponent(typeof(HealthComponent))]
-    public class EnemyBrain : MonoBehaviour, IGrappleTarget, IProtectedHitTarget, IEnemyGuardProvider
+    public class EnemyBrain : MonoBehaviour, IGrappleTarget, IProtectedHitTarget, IEnemyGuardProvider,
+        IHitReactionModifier, IGrappleThrowOutcome
     {
         [Header("Definition (ScriptableObject)")]
         [SerializeField] private EnemyDef def;
@@ -59,6 +64,14 @@ namespace HacHo
         private int _fleeDirection = 1;
         private bool _hasAttackSlot;
         private bool _defeatReported;
+        private readonly AttackPatternCursor _pattern = new AttackPatternCursor();
+        private float _lostStanceTimer;
+        private GrappleThrowOutcome _throwOutcome;
+        private WeaponPickup2D _droppedWeapon;
+
+        private bool IsElite => def != null && def.elite != null && def.elite.enabled;
+        private bool HasPattern => IsElite && def.elite.pattern != null && def.elite.pattern.Length > 0;
+        private Vector3 StandingScale => IsElite ? Vector3.one * def.elite.visualScale : Vector3.one;
 
         public EnemyDef Def => def;
         public EnemyBrainState State => _state;
@@ -71,8 +84,29 @@ namespace HacHo
         public HealthComponent Health => _health;
         public float BodyHalfWidth => _motor != null && _motor.Config != null ? _motor.Config.standingWidth * 0.5f : 0.5f;
         public bool IsAttackActive => _state == EnemyBrainState.Active || _state == EnemyBrainState.GrabLunge;
-        public bool IsStaggered => (_health != null && _health.IsInHitstun) || _state == EnemyBrainState.FeintOpened;
-        public bool CanBeGrappled => IsCombatActive && _health != null && !_health.IsDead && (_motor == null || _motor.IsGrounded);
+        public bool IsStaggered => IsElite
+            ? _lostStanceTimer > 0f
+            : (_health != null && _health.IsInHitstun) || _state == EnemyBrainState.FeintOpened;
+        public bool CanBeGrappled => IsCombatActive && _health != null && !_health.IsDead && (_motor == null || _motor.IsGrounded)
+            && (!IsElite || _state == EnemyBrainState.Breathing || _state == EnemyBrainState.FeintOpened || _lostStanceTimer > 0f);
+
+        // IHitReactionModifier (SPEC_M2 §1.3)
+        public bool IgnoresHits => _state == EnemyBrainState.KnockedDown;
+
+        public HitReaction ModifyHitReaction(in HitInfo hit, HitReaction normal)
+        {
+            if (!IsElite || _state == EnemyBrainState.SurrenderedKneeling) return normal;
+            return EliteRules.ResolvePoise(normal, hit.Attack.isHeavy || hit.Attack.breaksGuard, _state == EnemyBrainState.Breathing,
+                _stateTimer, IsAttackActive, def.elite.heavyFlinchSeconds);
+        }
+
+        // IGrappleThrowOutcome (SPEC_M2 §1.2)
+        public GrappleThrowOutcome ResolveThrowOutcome()
+        {
+            bool finished = !IsElite || EliteRules.CanFinishByThrow(_health.CurrentHealth, _health.MaxHealth, def.elite.throwFinishRatio);
+            _throwOutcome = finished ? GrappleThrowOutcome.SpareEnemy : GrappleThrowOutcome.NotFinished;
+            return _throwOutcome;
+        }
 
         // IProtectedHitTarget (GDD v2 §12)
         public bool IsProtectedFromUnfairHits => _state == EnemyBrainState.SurrenderedKneeling;
@@ -142,6 +176,12 @@ namespace HacHo
             _stateTimer = 0f;
             _fleeTimer = 0f;
             _defeatReported = false;
+            _lostStanceTimer = 0f;
+            _throwOutcome = GrappleThrowOutcome.SpareEnemy;
+            _pattern.Reset();
+            // A respawned wave takes back what it dropped, so dying does not multiply weapons.
+            if (_droppedWeapon != null) _droppedWeapon.Consume();
+            _droppedWeapon = null;
 
             if (hitbox != null) hitbox.Deactivate();
             if (mudProjectile != null) mudProjectile.Despawn();
@@ -150,7 +190,7 @@ namespace HacHo
             if (visualRoot != null)
             {
                 visualRoot.localRotation = Quaternion.identity;
-                visualRoot.localScale = Vector3.one;
+                visualRoot.localScale = StandingScale;
             }
             if (_hurtboxCollider != null) _hurtboxCollider.enabled = true;
             if (_health != null) _health.HealFull();
@@ -200,6 +240,15 @@ namespace HacHo
         {
             ReleaseSlot();
             CancelActiveAttack();
+            _lostStanceTimer = 0f;
+
+            if (_throwOutcome == GrappleThrowOutcome.NotFinished)
+            {
+                _throwOutcome = GrappleThrowOutcome.SpareEnemy;
+                EnterKnockedDown(throwDirection);
+                return;
+            }
+
             _state = EnemyBrainState.SurrenderedKneeling;
             _stateTimer = def != null ? def.kneelDurationSeconds : 3.0f;
             _fleeDirection = throwDirection >= 0 ? 1 : -1;
@@ -215,7 +264,7 @@ namespace HacHo
             if (visualRoot != null)
             {
                 visualRoot.localRotation = Quaternion.identity;
-                visualRoot.localScale = new Vector3(Mathf.Sign(visualRoot.localScale.x == 0f ? 1f : visualRoot.localScale.x), 0.55f, 1f);
+                visualRoot.localScale = new Vector3(Mathf.Sign(visualRoot.localScale.x == 0f ? 1f : visualRoot.localScale.x) * StandingScale.x, 0.55f * StandingScale.y, 1f);
             }
 
             M0DebugState.PushFrameLog($"[{GetDisplayName()}] Chịu thua — quỳ {_stateTimer:F1}s (đừng đánh để giữ Tâm!)");
@@ -328,10 +377,16 @@ namespace HacHo
 
             if (_state == EnemyBrainState.Startup || _state == EnemyBrainState.Active || _state == EnemyBrainState.GrabWarning || _state == EnemyBrainState.GrabLunge)
             {
-                CancelActiveAttack();
-                ReleaseSlot();
-                _state = EnemyBrainState.IdleOrMove;
-                _cooldownTimer = Mathf.Max(_cooldownTimer, Tuning.interruptedCooldownSeconds);
+                // A sub-boss only loses an attack that is still winding up, and only to a heavy hit.
+                bool keepsAttacking = IsElite && !(_state == EnemyBrainState.Startup && (hit.Attack.isHeavy || hit.Attack.breaksGuard));
+                if (!keepsAttacking)
+                {
+                    CancelActiveAttack();
+                    ReleaseSlot();
+                    _state = EnemyBrainState.IdleOrMove;
+                    _cooldownTimer = Mathf.Max(_cooldownTimer, Tuning.interruptedCooldownSeconds);
+                    SkipInterruptedChain();
+                }
             }
             else if (_state == EnemyBrainState.IdleOrMove && def != null && def.canGuard && !guarded
                      && !hit.Attack.breaksGuard && !hit.Attack.isHeavy && !_health.IsDead)
@@ -348,12 +403,16 @@ namespace HacHo
 
         private void HandleStaggered(float seconds)
         {
+            _lostStanceTimer = Mathf.Max(_lostStanceTimer, seconds);
+            if (_state == EnemyBrainState.Breathing) return;
+            bool wasAttacking = _state == EnemyBrainState.Startup || _state == EnemyBrainState.Active;
             CancelActiveAttack();
             ReleaseSlot();
             if (IsCombatActive)
             {
                 _state = EnemyBrainState.IdleOrMove;
                 _cooldownTimer = Mathf.Max(_cooldownTimer, Tuning.staggeredCooldownSeconds);
+                if (wasAttacking) SkipInterruptedChain();
             }
             M0DebugState.PushFrameLog($"[{GetDisplayName()}] Mất thế {seconds:F1}s — bấm K để vật (+30% lợi thế)!");
         }
@@ -371,7 +430,7 @@ namespace HacHo
             }
             if (visualRoot != null)
             {
-                visualRoot.localScale = Vector3.one;
+                visualRoot.localScale = StandingScale;
                 visualRoot.localRotation = Quaternion.Euler(0f, 0f, 90f);
             }
             ReportDefeatedOnce();
@@ -382,6 +441,14 @@ namespace HacHo
             if (_state == EnemyBrainState.Dead || _state == EnemyBrainState.Grappled) return;
 
             float dt = Time.deltaTime;
+            if (_lostStanceTimer > 0f) _lostStanceTimer -= dt;
+
+            // Runs through hitstun: being hit must not make the rest or the fall longer (SPEC_M2 §1.3).
+            if (_state == EnemyBrainState.Breathing || _state == EnemyBrainState.KnockedDown)
+            {
+                TickRest(dt);
+                return;
+            }
 
             // M1-08: Surrendered kneeling (3s) -> Leave unharmed (+1 Tâm) -> Flee off-screen
             if (_state == EnemyBrainState.SurrenderedKneeling)
@@ -475,7 +542,11 @@ namespace HacHo
                     _stateTimer -= dt;
                     if (_stateTimer <= 0f)
                     {
-                        if (!_inSecondComboHit && def != null && def.archetype == EnemyArchetype.TayKhong && def.secondaryAttack != null)
+                        if (HasPattern)
+                        {
+                            FinishPatternStep();
+                        }
+                        else if (!_inSecondComboHit && def != null && def.archetype == EnemyArchetype.TayKhong && def.secondaryAttack != null)
                         {
                             _inSecondComboHit = true;
                             StartMeleeAttack(def.secondaryAttack);
@@ -562,11 +633,96 @@ namespace HacHo
             {
                 StartGrabWarning();
             }
+            else if (HasPattern)
+            {
+                StartPatternStep();
+            }
             else if (def.primaryAttack != null)
             {
                 _inSecondComboHit = false;
                 StartMeleeAttack(def.primaryAttack);
             }
+        }
+
+        // --- Sub-boss (SPEC_M2 §1 and §3) ---
+
+        private void StartPatternStep()
+        {
+            AttackDef attack = def.elite.pattern[_pattern.Index].attack;
+            if (attack == null)
+            {
+                Debug.LogError($"[{GetDisplayName()}] Pattern step {_pattern.Index} has no AttackDef", this);
+                FinishPatternStep();
+                return;
+            }
+            StartMeleeAttack(attack);
+        }
+
+        private void FinishPatternStep()
+        {
+            bool chain = def.elite.pattern[_pattern.Index].chainNext;
+            bool wrapped = _pattern.Advance(def.elite.pattern.Length);
+            if (chain && !wrapped)
+            {
+                StartPatternStep();
+                return;
+            }
+
+            ReleaseSlot();
+            _cooldownTimer = def.attackCooldownSeconds;
+            if (wrapped) EnterBreathing();
+            else _state = EnemyBrainState.IdleOrMove;
+        }
+
+        private void SkipInterruptedChain()
+        {
+            if (HasPattern) _pattern.SkipChain(def.elite.pattern);
+        }
+
+        private void EnterBreathing()
+        {
+            _state = EnemyBrainState.Breathing;
+            _stateTimer = def.elite.breathSeconds;
+            if (telegraphIndicator != null)
+            {
+                telegraphIndicator.enabled = true;
+                telegraphIndicator.transform.localRotation = Quaternion.identity;
+                telegraphIndicator.transform.localScale = new Vector3(0.9f, 0.15f, 1f);
+                telegraphIndicator.color = DongHoPalette.TrangDiep;
+            }
+            M0DebugState.PushFrameLog($"[{GetDisplayName()}] Thở {_stateTimer:F1}s: đánh hoặc bấm K để vật!");
+        }
+
+        private void EnterKnockedDown(int direction)
+        {
+            _state = EnemyBrainState.KnockedDown;
+            _stateTimer = def.elite.knockdownSeconds;
+            int dir = direction >= 0 ? 1 : -1;
+            _motor.SetMovementLocked(true);
+            _motor.SetHorizontalInput(0f);
+            if (visualRoot != null) visualRoot.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            _health.ApplyDirectDamage(EliteRules.ClampThrowDamage(_health.CurrentHealth, def.elite.throwDamage),
+                dir * Tuning.thrownKnockbackSpeed, 0f, false);
+            M0DebugState.PushFrameLog($"[{GetDisplayName()}] Bị quật ngã nhưng còn sức ({_health.CurrentHealth}/{_health.MaxHealth})");
+        }
+
+        private void TickRest(float dt)
+        {
+            _motor.SetMovementLocked(true);
+            _motor.SetHorizontalInput(0f);
+            _stateTimer -= dt;
+            if (_stateTimer > 0f) return;
+
+            if (telegraphIndicator != null) telegraphIndicator.enabled = false;
+            if (visualRoot != null) visualRoot.localRotation = Quaternion.identity;
+            _state = EnemyBrainState.IdleOrMove;
+        }
+
+        private void DropWeapon()
+        {
+            if (def == null || def.dropWeapon == null) return;
+            var body = visualRoot != null ? visualRoot.GetComponentInChildren<SpriteRenderer>(true) : null;
+            _droppedWeapon = WeaponPickup2D.Spawn(def.dropWeapon, def.dropWeapon.maxDurability, transform.position, body != null ? body.sprite : null);
         }
 
         private void StartMeleeAttack(AttackDef attack)
@@ -719,7 +875,7 @@ namespace HacHo
             if (_hurtboxCollider != null) _hurtboxCollider.enabled = false;
             if (visualRoot != null)
             {
-                visualRoot.localScale = Vector3.one;
+                visualRoot.localScale = StandingScale;
                 visualRoot.localRotation = Quaternion.identity;
             }
             M0DebugState.PushFrameLog($"[{GetDisplayName()}] Đứng dậy bỏ chạy (+1 Tâm)!");
@@ -746,6 +902,7 @@ namespace HacHo
         {
             if (_defeatReported) return;
             _defeatReported = true;
+            DropWeapon();
             OnEnemyDefeated?.Invoke(this);
         }
 

@@ -10,6 +10,8 @@ namespace HacHo
     [RequireComponent(typeof(BoxCollider2D))]
     public class CombatArenaSection : MonoBehaviour
     {
+        [SerializeField] private string sectionLabel = "Đoạn khóa M1 (5 Lính Bóng)";
+
         [Header("Bounds & Camera")]
         [SerializeField] private StageCameraController cameraController;
         [SerializeField] private float cameraLockX = 46f;
@@ -30,6 +32,12 @@ namespace HacHo
 
         public bool IsActive => _activated && !_cleared;
         public bool IsCleared => _cleared;
+
+        /// <summary>Raised once when the last enemy is down. Save points and story hook in here.</summary>
+        public event System.Action OnCleared;
+
+        /// <summary>Name shown in the debug status line.</summary>
+        public void SetLabel(string label) => sectionLabel = label;
 
         public void Configure(
             StageCameraController cam,
@@ -146,8 +154,8 @@ namespace HacHo
                 _remainingCount++;
             }
 
-            M0DebugState.ArenaStatusText = $"Đoạn khóa M1 (5 Lính Bóng): còn {_remainingCount} địch";
-            M0DebugState.PushFrameLog($"[Đoạn khóa M1] Khóa camera, sinh {_remainingCount} Lính Bóng!");
+            M0DebugState.ArenaStatusText = $"{sectionLabel}: còn {_remainingCount} địch";
+            M0DebugState.PushFrameLog($"[{sectionLabel}] Khóa camera, sinh {_remainingCount} địch!");
         }
 
         private void HandleEnemyDefeated(EnemyBrain enemy)
@@ -161,7 +169,7 @@ namespace HacHo
             }
             else
             {
-                M0DebugState.ArenaStatusText = $"Đoạn khóa M1 (5 Lính Bóng): còn {_remainingCount} địch";
+                M0DebugState.ArenaStatusText = $"{sectionLabel}: còn {_remainingCount} địch";
             }
         }
 
@@ -193,8 +201,9 @@ namespace HacHo
                 _trackedPlayer.OnPlayerRespawned -= HandlePlayerRespawned;
             }
 
-            M0DebugState.ArenaStatusText = "Đoạn khóa M1: Đã sạch 5 Lính Bóng — mở đường!";
-            M0DebugState.PushFrameLog("[Đoạn khóa M1] Sạch địch -> Mở tường & mở khóa camera!");
+            M0DebugState.ArenaStatusText = $"{sectionLabel}: đã sạch địch, mở đường!";
+            M0DebugState.PushFrameLog($"[{sectionLabel}] Sạch địch -> Mở tường & mở khóa camera!");
+            OnCleared?.Invoke();
         }
 
         private void SetWallsEnabled(bool enabledState)

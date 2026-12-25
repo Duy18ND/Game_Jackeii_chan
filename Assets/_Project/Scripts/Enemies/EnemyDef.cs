@@ -67,6 +67,27 @@ namespace HacHo
     }
 
     /// <summary>
+    /// Sub-boss extras (SPEC_M2 §1). With enabled = false the enemy behaves exactly like a normal Lính Bóng.
+    /// </summary>
+    [System.Serializable]
+    public class EliteSettings
+    {
+        public bool enabled;
+        [Tooltip("Attacks in order; replaces primary/secondary attack.")]
+        public AttackPatternStep[] pattern = new AttackPatternStep[0];
+        [Tooltip("Rest after each full pattern: the moment to hit or grab.")]
+        [Min(0f)] public float breathSeconds = 1.2f;
+        [Tooltip("Flinch when a heavy hit lands outside the breath.")]
+        [Min(0f)] public float heavyFlinchSeconds = 0.3f;
+        [Tooltip("A won grapple finishes the fight at or under this HP ratio.")]
+        [Range(0f, 1f)] public float throwFinishRatio = 0.5f;
+        [Tooltip("Damage of a won grapple above that ratio (never lethal).")]
+        [Min(0)] public int throwDamage = 20;
+        [Min(0f)] public float knockdownSeconds = 1f;
+        [Min(0.1f)] public float visualScale = 1f;
+    }
+
+    /// <summary>
     /// M1-07: Data-driven Lính Bóng variant definition matching GDD v2 §13.1 & Design/data/dich_thuong.json.
     /// All balance numbers live in ScriptableObject assets under Assets/_Project/Data/Enemies/.
     /// </summary>
@@ -78,6 +99,8 @@ namespace HacHo
         public string displayName = "Lính Bóng (Tay không)";
         public EnemyArchetype archetype = EnemyArchetype.TayKhong;
         public string dropWeaponId = "";
+        [Tooltip("Weapon left on the ground when defeated (asset matching dropWeaponId).")]
+        public WeaponDef dropWeapon;
 
         [Header("Stats")]
         [Min(1)] public int maxHealth = 20;
@@ -120,6 +143,9 @@ namespace HacHo
 
         [Header("Brain Tuning (timing, spacing, knockback)")]
         public EnemyBrainTuning tuning = new EnemyBrainTuning();
+
+        [Header("Sub-boss")]
+        public EliteSettings elite = new EliteSettings();
 
         [Header("Grey-box Dong Ho Visual Distinction")]
         public Color bodyColor = new Color(0.184f, 0.290f, 0.420f, 1f); // Xanh Chàm #2F4A6B

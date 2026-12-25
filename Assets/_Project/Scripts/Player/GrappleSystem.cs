@@ -359,17 +359,30 @@ namespace HacHo
                     _innerEnergy.AddFromGrappleWin();
                 }
 
+                IGrappleTarget thrown = _activeTarget;
+                GrappleThrowOutcome outcome = thrown is IGrappleThrowOutcome special
+                    ? special.ResolveThrowOutcome()
+                    : GrappleThrowOutcome.SpareEnemy;
+
                 if (TamService.Active != null)
                 {
-                    TamService.Active.RecordSpareEnemy();
+                    if (outcome == GrappleThrowOutcome.SpareEnemy) TamService.Active.RecordSpareEnemy();
+                    else if (outcome == GrappleThrowOutcome.SpareBoss) TamService.Active.RecordSpareBoss();
                 }
 
-                IGrappleTarget thrown = _activeTarget;
                 ClearGrappleState();
                 thrown.OnGrappleLostThrownByPlayer(facing);
 
-                M0DebugState.LastAttackSummary = "Lấm Lưng Trắng Bụng! (+60 Nội khí, tha địch)";
-                M0DebugState.PushFrameLog("[Vật] THẮNG! Lấm Lưng Trắng Bụng -> Địch chịu thua (+60 Nội khí, +Tâm)");
+                if (outcome == GrappleThrowOutcome.NotFinished)
+                {
+                    M0DebugState.LastAttackSummary = "Quật ngã! (+60 Nội khí, trùm chưa chịu thua)";
+                    M0DebugState.PushFrameLog("[Vật] Quật ngã trùm -> còn sức, chưa chịu thua (+60 Nội khí)");
+                }
+                else
+                {
+                    M0DebugState.LastAttackSummary = "Lấm Lưng Trắng Bụng! (+60 Nội khí, tha địch)";
+                    M0DebugState.PushFrameLog("[Vật] THẮNG! Lấm Lưng Trắng Bụng -> Địch chịu thua (+60 Nội khí, +Tâm)");
+                }
             }
             else
             {

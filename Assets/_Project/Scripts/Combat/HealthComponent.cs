@@ -41,6 +41,7 @@ namespace HacHo
         private Color[] _originalColors;
         private GuardSystem _guardSystem;
         private IEnemyGuardProvider _enemyGuardProvider;
+        private IHitReactionModifier _reactionModifier;
         private FighterMotor _motor;
         private InnerEnergy _innerEnergy;
         private ParrySealEffect _parrySealEffect;
@@ -87,6 +88,7 @@ namespace HacHo
         {
             _guardSystem = GetComponent<GuardSystem>();
             _enemyGuardProvider = GetComponent<IEnemyGuardProvider>();
+            _reactionModifier = GetComponent<IHitReactionModifier>();
             _motor = GetComponent<FighterMotor>();
             _innerEnergy = GetComponent<InnerEnergy>();
             if (_parrySealEffect == null)
@@ -138,6 +140,7 @@ namespace HacHo
         public bool TryApplyHit(in HitInfo hit)
         {
             if (IsDead || hit.Attack == null || IsInvulnerable) return false;
+            if (_reactionModifier != null && _reactionModifier.IgnoresHits) return false;
             if (_motor != null && _motor.IsCrouching && CombatCalculator.CanCrouchDodge(hit.Attack.height))
             {
                 ApplyHit(hit); // logs the dodge
@@ -162,6 +165,7 @@ namespace HacHo
 
             // M0-08: Post-hit invulnerability (player only)
             if (IsInvulnerable) return;
+            if (_reactionModifier != null && _reactionModifier.IgnoresHits) return;
 
             // M0-07: Crouching dodges High (Cao) attacks completely
             if (_motor != null && _motor.IsCrouching && CombatCalculator.CanCrouchDodge(hit.Attack.height))
@@ -249,7 +253,10 @@ namespace HacHo
             CurrentHealth = Mathf.Max(0, CurrentHealth - finalDamage);
 
             // Apply knockback & hitstun
-            float kb = wasGuarded ? hit.Attack.knockbackSpeed * guardedKnockbackScale : hit.Attack.knockbackSpeed;
+            HitReaction reaction = new HitReaction(hit.Attack.hitstunSeconds, 1f);
+            if (_reactionModifier != null && !wasGuarded) reaction = _reactionModifier.ModifyHitReaction(hit, reaction);
+
+            float kb = wasGuarded ? hit.Attack.knockbackSpeed * guardedKnockbackScale : hit.Attack.knockbackSpeed * reaction.KnockbackScale;
             if (_motor != null && kb > 0f)
             {
                 _motor.ApplyKnockback(hit.KnockbackDirection * kb);
@@ -260,9 +267,9 @@ namespace HacHo
                 float breakStun = _guardSystem != null ? _guardSystem.GuardBreakStunSeconds : fallbackGuardBreakStunSeconds;
                 _hitstunTimer = Mathf.Max(_hitstunTimer, breakStun);
             }
-            else if (!wasGuarded && hit.Attack.hitstunSeconds > 0f)
+            else if (!wasGuarded && reaction.HitstunSeconds > 0f)
             {
-                _hitstunTimer = Mathf.Max(_hitstunTimer, hit.Attack.hitstunSeconds);
+                _hitstunTimer = Mathf.Max(_hitstunTimer, reaction.HitstunSeconds);
             }
 
             // M0-08: Hitstop (4/8 frames) & subtle screen shake on direct hits
@@ -349,6 +356,13 @@ namespace HacHo
             CurrentHealth += restored;
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
             return restored;
+        }
+
+        /// <summary>Sets HP directly (1..max). Used to restart a boss at the start of its current phase.</summary>
+        public void SetCurrentHealth(int value)
+        {
+            CurrentHealth = Mathf.Clamp(value, 1, maxHealth);
+            OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
         }
 
         public void HealFull()
