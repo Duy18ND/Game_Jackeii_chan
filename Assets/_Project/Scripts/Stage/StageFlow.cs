@@ -82,6 +82,8 @@ namespace HacHo
             if (player != null)
             {
                 player.enabled = false;
+                // The release of J never reaches a disabled controller: drop a half-held charge.
+                if (player.TryGetComponent(out ComboRunner combo) && combo.IsCharging) combo.CancelCurrentAttack();
                 if (player.TryGetComponent(out FighterMotor motor)) motor.SetHorizontalInput(0f);
             }
 

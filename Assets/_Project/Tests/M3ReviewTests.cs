@@ -16,5 +16,14 @@ namespace HacHo.Tests
             Assert.AreEqual(1f, cut.Darkness);
             Assert.AreEqual(-1, cut.Tick(0.05f)); // swapped once only
         }
+
+        // Man1 road screen 1: centre 188, start hut 173, saved at its right end 198.
+        [TestCase(173f, false)]
+        [TestCase(198f, true)]
+        [TestCase(265f, true)]
+        public void Arena_ContinueSkipsOnlyArenasBehindTheCheckpoint(float checkpointX, bool skipped)
+        {
+            Assert.AreEqual(skipped, CombatArenaSection.IsBehindCheckpoint(checkpointX, 188f));
+        }
     }
 }

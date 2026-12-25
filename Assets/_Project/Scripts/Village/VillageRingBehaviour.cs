@@ -56,6 +56,8 @@ namespace HacHo
         private void Update()
         {
             if (!Bind()) return;
+            // The pause menu disables Truong: that must not count as leaving the ring.
+            if (Time.timeScale <= 0f) return;
 
             if (!IsRunning)
             {

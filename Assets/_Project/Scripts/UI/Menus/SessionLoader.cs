@@ -62,6 +62,12 @@ namespace HacHo
             if (motor != null) motor.TeleportTo(position);
             PlayerController controller = player.GetComponent<PlayerController>();
             if (controller != null) controller.SetRespawnCheckpoint(position);
+
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                foreach (CombatArenaSection arena in root.GetComponentsInChildren<CombatArenaSection>(true))
+                    arena.SkipIfBehind(position.x);
+            }
         }
     }
 }
