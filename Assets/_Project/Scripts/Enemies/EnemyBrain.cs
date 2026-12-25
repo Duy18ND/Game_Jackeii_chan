@@ -66,6 +66,12 @@ namespace HacHo
         private bool _defeatReported;
         private readonly AttackPatternCursor _pattern = new AttackPatternCursor();
         private float _lostStanceTimer;
+        private bool _breathPending;
+
+        // Sub-boss chains are timed against Truong's 36-frame invulnerability, so frame rounding must not add up:
+        // the overshoot of one attack state is taken off the next. Normal enemies keep their old timing.
+        private float TimerEpsilon => IsElite ? 0.001f : 0f;
+        private float TimerCarry => IsElite && _state != EnemyBrainState.IdleOrMove ? Mathf.Clamp(_stateTimer, -0.05f, 0f) : 0f;
         private GrappleThrowOutcome _throwOutcome;
         private WeaponPickup2D _droppedWeapon;
 
@@ -179,6 +185,7 @@ namespace HacHo
             _lostStanceTimer = 0f;
             _throwOutcome = GrappleThrowOutcome.SpareEnemy;
             _pattern.Reset();
+            _breathPending = false;
             // A respawned wave takes back what it dropped, so dying does not multiply weapons.
             if (_droppedWeapon != null) _droppedWeapon.Consume();
             _droppedWeapon = null;
@@ -524,7 +531,7 @@ namespace HacHo
 
                 case EnemyBrainState.Startup:
                     _stateTimer -= dt;
-                    if (_stateTimer <= 0f)
+                    if (_stateTimer <= TimerEpsilon)
                     {
                         EnterActivePhase();
                     }
@@ -532,7 +539,7 @@ namespace HacHo
 
                 case EnemyBrainState.Active:
                     _stateTimer -= dt;
-                    if (_stateTimer <= 0f)
+                    if (_stateTimer <= TimerEpsilon)
                     {
                         EnterRecoveryPhase();
                     }
@@ -540,7 +547,7 @@ namespace HacHo
 
                 case EnemyBrainState.Recovery:
                     _stateTimer -= dt;
-                    if (_stateTimer <= 0f)
+                    if (_stateTimer <= TimerEpsilon)
                     {
                         if (HasPattern)
                         {
@@ -579,6 +586,11 @@ namespace HacHo
         private void TickIdleOrMove()
         {
             if (def == null) return;
+            if (_breathPending)
+            {
+                EnterBreathing();
+                return;
+            }
 
             float dx = playerTarget.position.x - transform.position.x;
             float absDx = Mathf.Abs(dx);
@@ -676,11 +688,13 @@ namespace HacHo
 
         private void SkipInterruptedChain()
         {
-            if (HasPattern) _pattern.SkipChain(def.elite.pattern);
+            // Cut off on the last attack: he still owes the breath, taken once the stagger ends.
+            if (HasPattern && _pattern.SkipChain(def.elite.pattern)) _breathPending = true;
         }
 
         private void EnterBreathing()
         {
+            _breathPending = false;
             _state = EnemyBrainState.Breathing;
             _stateTimer = def.elite.breathSeconds;
             if (telegraphIndicator != null)
@@ -729,7 +743,7 @@ namespace HacHo
         {
             _currentAttack = attack;
             _state = EnemyBrainState.Startup;
-            _stateTimer = attack.StartupSeconds;
+            _stateTimer = attack.StartupSeconds + TimerCarry;
             _motor.SetMovementLocked(true);
 
             if (telegraphIndicator != null)
@@ -749,7 +763,7 @@ namespace HacHo
             }
 
             _state = EnemyBrainState.Active;
-            _stateTimer = _currentAttack.ActiveSeconds;
+            _stateTimer = _currentAttack.ActiveSeconds + TimerCarry;
             if (telegraphIndicator != null) telegraphIndicator.enabled = false;
 
             if (def != null && def.archetype == EnemyArchetype.NemBun && mudProjectile != null)
@@ -781,7 +795,7 @@ namespace HacHo
         private void EnterRecoveryPhase()
         {
             _state = EnemyBrainState.Recovery;
-            _stateTimer = _currentAttack != null ? _currentAttack.RecoverySeconds : 0.25f;
+            _stateTimer = (_currentAttack != null ? _currentAttack.RecoverySeconds : 0.25f) + TimerCarry;
             if (hitbox != null) hitbox.Deactivate();
         }
 
