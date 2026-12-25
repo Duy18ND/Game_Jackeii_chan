@@ -14,7 +14,7 @@ namespace HacHo
 
         private void Awake()
         {
-            _font = Font.CreateDynamicFontFromOSFont(new[] { "Segoe UI", "Tahoma", "Arial" }, 16);
+            _font = GameFont.Get();
         }
 
         private void OnGUI()

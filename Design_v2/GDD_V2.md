@@ -382,7 +382,7 @@ Màn 1 không có trang. Màn 2: trang 1, 2. Hồi tưởng: trang 3. Màn 3: tr
 ### 15.2 Giao diện [Đề xuất, chi tiết sẽ ở `UNITY_UI_DESIGN.md`]
 
 - **Trải nghiệm hiện đại:** đổi phím, hỗ trợ tay cầm, phụ đề, biểu tượng trống, chỉnh âm lượng.
-- **Chữ và UI nằm trên canvas riêng** ở độ phân giải gấp 2 đến 3 lần khung 384×216, để chữ tiếng Việt chồng dấu (ệ, ở, ữ) đọc rõ. Phông vẫn mang dáng pixel. Phông phải có đủ dấu tiếng Việt và giấy phép rõ ràng.
+- **Chữ và UI nằm trên canvas riêng** ở độ phân giải gấp 2 đến 3 lần khung 384×216, để chữ tiếng Việt chồng dấu (ệ, ở, ữ) đọc rõ. Phông vẫn mang dáng pixel. Phông phải có đủ dấu tiếng Việt và giấy phép rõ ràng. **[Đổi, đã duyệt 25/12/2026]** Phông chính là **Be Vietnam Pro** (OFL 1.1), không theo dáng pixel nữa vì hình đã là HD.
 - **HUD góc trên trái:** máu (dải vải nâu), Sức đỡ, 3 vạch nội khí (3 chiếc trống con), ô binh khí kèm độ bền, tiền. **Thanh máu trùm** ở dưới màn hình, chia nấc theo pha. **Không có thanh Tâm.**
 - **Menu tạm dừng** có danh sách chiêu và cách bấm.
 - **Màn tổng kết cuối màn:** thời gian, số người đã tha, số trang tìm được, nhiệm vụ đã làm. Không hiện Tâm.
@@ -395,6 +395,7 @@ Màn 1 không có trang. Màn 2: trang 1, 2. Hồi tưởng: trang 3. Màn 3: tr
 - Nhạc cụ chèo, âm thanh môi trường, tiếng hô ngắn.
 - Không dùng nhạc nghi lễ tín ngưỡng.
 - Âm thanh lấy ngoài chỉ dùng nguồn có giấy phép CC0 rõ ràng.
+- **[Đổi, đã duyệt 25/12/2026]** Được dùng nhạc và tiếng do AI tạo nếu gói đang dùng cho quyền thương mại. Lưu tên công cụ, gói và ngày tạo của từng file vào `Design_v2/NGUON_AM_THANH.md`.
 
 ---
 

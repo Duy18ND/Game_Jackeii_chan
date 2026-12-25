@@ -64,7 +64,7 @@ namespace HacHo
             if (_row != null) return;
 
             if (font == null)
-                font = _font != null ? _font : _font = Font.CreateDynamicFontFromOSFont(new[] { "Segoe UI", "Tahoma", "Arial" }, 20);
+                font = _font != null ? _font : _font = GameFont.Get();
             _title = new GUIStyle(GUI.skin.label) { font = font, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             _row = new GUIStyle(GUI.skin.label) { font = font, alignment = TextAnchor.MiddleCenter, wordWrap = false };
         }

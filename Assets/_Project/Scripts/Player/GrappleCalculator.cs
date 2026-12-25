@@ -126,10 +126,10 @@ namespace HacHo
         {
             switch (dir)
             {
-                case GrappleDirection.Left: return "◀ TRÁI (A)";
-                case GrappleDirection.Right: return "▶ PHẢI (D)";
-                case GrappleDirection.Down: return "▼ XUỐNG (S)";
-                case GrappleDirection.Up: return "▲ LÊN (W)";
+                case GrappleDirection.Left: return "TRÁI (A)";
+                case GrappleDirection.Right: return "PHẢI (D)";
+                case GrappleDirection.Down: return "XUỐNG (S)";
+                case GrappleDirection.Up: return "LÊN (W)";
                 default: return string.Empty;
             }
         }

@@ -11,7 +11,7 @@ namespace HacHo
         {
             if (_style == null)
             {
-                _style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
+                _style = new GUIStyle(GUI.skin.label) { font = GameFont.Get(), alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
             }
 
             _style.fontSize = size;

@@ -212,7 +212,7 @@ namespace HacHo
         {
             if (_phase != AttackPhase.Charging) return false;
 
-            M0DebugState.LastAttackSummary = "Đòn nhử (Hủy tụ lực → L)";
+            M0DebugState.LastAttackSummary = "Đòn nhử (Hủy tụ lực -> L)";
             M0DebugState.PushFrameLog($"[Đòn nhử] Hủy tụ lực tại khung {_holdElapsedSeconds * 60f:F0}");
             int facing = _motor != null ? _motor.FacingDirection : 1;
             CancelCurrentAttack();
@@ -330,14 +330,14 @@ namespace HacHo
                     {
                         hitbox.Activate(_currentAttack, gameObject, facing, isFromEnemy: false, damageOverride: _currentDamageOverride);
                     }
-                    M0DebugState.PushFrameLog($"  → {_currentAttack.displayName}: RA ĐÒN ({_currentAttack.activeFrames}f)");
+                    M0DebugState.PushFrameLog($"  -> {_currentAttack.displayName}: RA ĐÒN ({_currentAttack.activeFrames}f)");
                     break;
 
                 case AttackPhase.Active:
                     _phase = AttackPhase.Recovery;
                     _phaseTimer = _currentAttack.RecoverySeconds;
                     if (hitbox != null) hitbox.Deactivate();
-                    M0DebugState.PushFrameLog($"  → {_currentAttack.displayName}: Hồi ({_currentAttack.recoveryFrames}f)");
+                    M0DebugState.PushFrameLog($"  -> {_currentAttack.displayName}: Hồi ({_currentAttack.recoveryFrames}f)");
                     TryConsumeComboLink();
                     break;
 

@@ -83,7 +83,7 @@ namespace HacHo
             if (!showFps) return;
             if (_fpsStyle == null)
             {
-                _fpsStyle = new GUIStyle(GUI.skin.label) { fontSize = 18 };
+                _fpsStyle = new GUIStyle(GUI.skin.label) { font = GameFont.Get(), fontSize = 18 };
                 _fpsStyle.normal.textColor = DongHoPalette.DenThan;
             }
 

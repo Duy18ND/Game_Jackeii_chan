@@ -297,7 +297,7 @@ namespace HacHo
 
             string hint = _isPlayerInitiator
                 ? $"SẮP NGÃ! Bấm {_promptDirection.ToVietnameseLabel()}"
-                : $"THOÁT NẮM! Bấm NGƯỢC {_promptDirection.ToVietnameseLabel()} → {RequiredDirection.ToVietnameseLabel()}";
+                : $"THOÁT NẮM! Bấm NGƯỢC {_promptDirection.ToVietnameseLabel()} -> {RequiredDirection.ToVietnameseLabel()}";
             M0DebugState.LastAttackSummary = hint;
             M0DebugState.PushFrameLog($"[Vật] {hint} ({_sapNgaTotalDuration:F2}s)");
         }

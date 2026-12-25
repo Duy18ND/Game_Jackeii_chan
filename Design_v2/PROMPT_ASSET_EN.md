@@ -927,7 +927,7 @@ Hai hiệu ứng **MỚI** chưa được code gọi tới. Claude gắn vào sa
 
 ## G. Nhạc và tiếng
 
-**Cần bạn quyết trước khi dùng:** GDD mục 15.3 ghi âm thanh lấy ngoài chỉ dùng nguồn CC0. Nhạc do AI tạo đi theo điều khoản và gói của từng công cụ, không phải CC0. Muốn dùng trong bản bán thì phải kiểm quyền thương mại của gói đang dùng và cho phép sửa luật này.
+**Đã duyệt 25/12/2026:** được dùng nhạc và tiếng AI nếu gói đang dùng cho quyền thương mại. Ghi công cụ, gói và ngày tạo vào `NGUON_AM_THANH.md`.
 
 ### Nhạc (chọn chế độ không lời)
 

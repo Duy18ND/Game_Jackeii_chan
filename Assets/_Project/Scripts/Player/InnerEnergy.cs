@@ -68,7 +68,7 @@ namespace HacHo
 
                 if (!string.IsNullOrEmpty(source))
                 {
-                    M0DebugState.PushFrameLog($"[Nội khí] +{delta:F0} ({source}) → {_currentPoints:F0}/{MaxPoints:F0} ({newSegments}/{SegmentCount} vạch)");
+                    M0DebugState.PushFrameLog($"[Nội khí] +{delta:F0} ({source}) -> {_currentPoints:F0}/{MaxPoints:F0} ({newSegments}/{SegmentCount} vạch)");
                 }
             }
 

@@ -68,7 +68,7 @@ namespace HacHo
             if (_playerWallet != null) _playerWallet.OnChanged += RefreshCoinLine;
             RefreshCoinLine(_playerWallet != null ? _playerWallet.Amount : 0);
 
-            _vietnameseFont = Font.CreateDynamicFontFromOSFont(new[] { "Segoe UI", "Tahoma", "Arial" }, 14);
+            _vietnameseFont = GameFont.Get();
         }
 
         private void OnDestroy()
@@ -267,7 +267,7 @@ namespace HacHo
             {
                 string promptTxt = playerGrapple.IsPlayerInitiator
                     ? $"BẤM ĐÚNG HƯỚNG: {playerGrapple.PromptDirection.ToVietnameseLabel()}"
-                    : $"Mũi tên {playerGrapple.PromptDirection.ToVietnameseLabel()} → BẤM NGƯỢC: {playerGrapple.RequiredDirection.ToVietnameseLabel()}";
+                    : $"Mũi tên {playerGrapple.PromptDirection.ToVietnameseLabel()} -> BẤM NGƯỢC: {playerGrapple.RequiredDirection.ToVietnameseLabel()}";
                 GUI.Label(new Rect(x + 10f, y + 74f, w - 20f, 24f), promptTxt, _bannerStyle);
 
                 float ratio = playerGrapple.SapNgaTotalSeconds > 0f
