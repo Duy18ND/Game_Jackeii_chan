@@ -68,7 +68,7 @@ namespace HacHo
 
             SpecialMoveDef move = FindMove(input);
             // Directions with no move at all (e.g. walking forward) fall back to plain I.
-            if (move == null && input != SpecialMoveInput.Neutral) move = FindMove(SpecialMoveInput.Neutral);
+            if (move == null && SpecialMoveRules.FallsBackToNeutral(input)) move = FindMove(SpecialMoveInput.Neutral);
             if (move == null || move.attack == null) return false;
 
             SpecialMoveCheck check = SpecialMoveRules.Check(
