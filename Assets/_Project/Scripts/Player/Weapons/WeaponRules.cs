@@ -9,6 +9,7 @@ namespace HacHo
         public static GrabInputAction ResolveGrabInput(bool weaponInHand, WeaponThrowMode mode)
         {
             if (!weaponInHand) return GrabInputAction.Grapple;
+            if (mode == WeaponThrowMode.HeavyAttack) return GrabInputAction.HeavyAttack;
             return mode == WeaponThrowMode.Pull ? GrabInputAction.Pull : GrabInputAction.Throw;
         }
 

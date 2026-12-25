@@ -29,6 +29,9 @@ namespace HacHo
         [Tooltip("Maximum downward fall speed in Unity units/sec.")]
         [Min(1f)] public float maxFallSpeed = 20.0f;
 
+        [Tooltip("Jumps before landing: 1 for Truong, 2 for Lam (GDD v2 §3).")]
+        [Min(1)] public int maxJumps = 1;
+
         [Header("Jump Feel Assist")]
         [Tooltip("Grace window after stepping off a ledge where Jump still triggers.")]
         [Min(0f)] public float coyoteTime = 0.08f;
@@ -64,6 +67,9 @@ namespace HacHo
 
         /// <summary>Crouched collider height (units) = standingHeight * crouchHeightRatio.</summary>
         public float CrouchHeight => ComputeCrouchHeight(standingHeight, crouchHeightRatio);
+
+        /// <summary>Whether another jump may start in mid-air. The first jump belongs to the ground (or coyote time).</summary>
+        public static bool CanAirJump(int maxJumps, int airJumpsUsed) => airJumpsUsed < maxJumps - 1;
 
         public static float ComputeGravity(float height, float apexTime)
         {
