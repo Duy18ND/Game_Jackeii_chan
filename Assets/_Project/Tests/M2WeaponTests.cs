@@ -115,6 +115,13 @@ namespace HacHo.Tests
         }
 
         [Test]
+        public void SpecialMove_DownDoesNotFallBackToPlainI()
+        {
+            Assert.IsFalse(SpecialMoveRules.FallsBackToNeutral(SpecialMoveInput.Down));
+            Assert.IsTrue(SpecialMoveRules.FallsBackToNeutral(SpecialMoveInput.Forward));
+        }
+
+        [Test]
         public void BossPhase_AdvancesAtHpThresholds()
         {
             var phases = new[]

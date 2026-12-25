@@ -17,6 +17,13 @@ namespace HacHo
         }
 
         /// <summary>
+        /// Whether a direction without its own move still performs plain I. S + I is its own move (Hổ Vĩ Tảo,
+        /// GDD v2 §7.2): until it exists it does nothing instead of spending energy on another move.
+        /// </summary>
+        public static bool FallsBackToNeutral(SpecialMoveInput input) =>
+            input == SpecialMoveInput.Forward || input == SpecialMoveInput.Back;
+
+        /// <summary>
         /// Direction pressed with I. Holding "back" turns Truong around at once, so a turn made within
         /// <paramref name="turnGraceSeconds"/> toward the held side still counts as Back.
         /// </summary>

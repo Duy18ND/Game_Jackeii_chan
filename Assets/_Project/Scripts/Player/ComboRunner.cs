@@ -282,6 +282,8 @@ namespace HacHo
                 if (CombatCalculator.HasCrossedChargeThreshold(heldFrames, chargeThresholdFrames))
                 {
                     _awaitingTapOrCharge = false;
+                    // L went down while J was still undecided: keep the guard instead of charging out of it.
+                    if (_guard != null && _guard.IsGuarding) return;
                     _phase = AttackPhase.Charging;
                     M0DebugState.LastAttackSummary = "Đang tụ lực (thả J đánh / bấm L nhử)...";
                     M0DebugState.PushFrameLog($"[Tụ lực] Bắt đầu tụ (> {chargeThresholdFrames}f)");
