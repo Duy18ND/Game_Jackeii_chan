@@ -24,6 +24,8 @@
 - [ ] Còn lại: user chạy W8; hình nhân vật (M4-02/03), hình màn 2, hồi tưởng, màn 3; cân bằng (M7); M8.
 
 ## Last Completed & Verification
+- ✅ **25/12 Bộ prompt asset tiếng Anh** (`Design_v2/PROMPT_ASSET_EN.md`, 155 prompt, HD theo D14): nhân vật 3D Meshy, binh khí và đồ vật 3D, map màn 2 + hồi tưởng + màn 3, 13 tranh kể, giao diện, VFX, nhạc và tiếng. Thay `PROMPT_ANH.md` ở mục trùng. Chưa tạo thử prompt nào.
+  - ❓ Nhạc/tiếng AI trái luật CC0 ở GDD §15.3: chờ user. ❗ Game chưa có file phông (WebGL dễ mất chữ Việt): chờ user duyệt Be Vietnam Pro.
 - ✅ **25/12 Kiểm chéo màn 2** (`a4c25dc`): sửa 3 lỗi: kẹt ngoài tường khóa khi rơi xuống nước cạnh thuyền trùm (`LeftWallX`) · không nhặt được trang 2 dưới sạp (`SapHang` nay chỉ là cảnh) · nhạc trùm không tắt sau khi tha. Biên dịch bản mô phỏng OK, 250 test qua, 37 test cần Unity thật. **Phải dựng lại scene.**
   - Chưa sửa, để ý khi chơi thử: thắng Thủy Xà chưa lưu tới lúc tổng kết màn · 2 khe nước sang bờ rộng 3,0 đv (nhảy tối đa khoảng 3,8) · đòn Thủy Xà có thể không có tiếng.
 - ✅ **25/12 Kiểm chéo hồi tưởng + màn 3** (`d15482a`): sửa 3 lỗi: mất thưởng cứu diêm dân khi thoát rồi Chơi tiếp · bè nâng Trường kẹt vào xà kho muối (`BeamLeft`) · trận Lam và pha 1 Lão Cà Kheo không có nhạc trùm.
