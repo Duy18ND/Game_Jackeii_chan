@@ -46,6 +46,10 @@ namespace HacHo
         // Quest items picked up, as "questId:itemId". Missing in older saves, which read as empty.
         public string[] collectedItemIds = Array.Empty<string>();
 
+        // M3 notebook. Missing in older saves, which read as empty.
+        public string[] metCharacterIds = Array.Empty<string>();
+        public string[] heardStoryIds = Array.Empty<string>();
+
         public double playTimeSeconds;
         public long savedAtUtcTicks;
 
@@ -92,6 +96,8 @@ namespace HacHo
             potionCount = Math.Max(0, potionCount);
             qiPotionCount = Math.Max(0, qiPotionCount);
             reviveCount = Math.Max(0, reviveCount);
+            metCharacterIds ??= Array.Empty<string>();
+            heardStoryIds ??= Array.Empty<string>();
             bestPotCount = Math.Max(0, bestPotCount);
         }
     }
