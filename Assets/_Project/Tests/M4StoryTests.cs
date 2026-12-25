@@ -76,7 +76,7 @@ namespace HacHo.Tests
                 Assert.AreEqual(0, height % 4, name);
 
                 string original = Path.Combine(Root(), "Design_v2/art_ref/ke_chuyen", name + ".png");
-                if (File.Exists(original)) CollectionAssert.AreEqual(File.ReadAllBytes(original), png, name);
+                if (File.Exists(original)) Assert.IsTrue(File.ReadAllBytes(original).SequenceEqual(png), name);
             }
         }
     }
