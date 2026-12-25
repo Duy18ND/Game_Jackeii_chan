@@ -36,7 +36,6 @@ namespace HacHo
             return result;
         }
 
-        // TODO(thiết kế): no approved button for potions yet; nothing calls these two.
         /// <summary>Drinks thuoc_hoi_mau. Refused (and kept) when dead or at full health.</summary>
         public bool TryUseHealPotion()
         {

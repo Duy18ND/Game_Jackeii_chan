@@ -57,6 +57,7 @@ namespace HacHo.Editor
             M2DataBuilder.AddToTruong(core.truong, core.sprite, core.m2);
             M3RestBuilder.AddToTruong(core.truong);
             core.truong.AddComponent<CoinWallet>();
+            core.truong.AddComponent<PotionHud>();
             core.player = core.truong.GetComponent<PlayerController>();
             core.player.SetRespawnCheckpoint(new Vector2(startX, 0f));
 
@@ -86,6 +87,7 @@ namespace HacHo.Editor
         private static StageFlow BuildStageSystems(StageCore core, string stageId, string openingId, string closingId,
             MonoBehaviour lastFight, string[] charactersMet)
         {
+            core.truong.GetComponent<SpecialMoveRunner>().Configure(M2DataBuilder.Moves(core.m2), new string[0]);
             core.truong.AddComponent<CoinSaveBinding>();
             new GameObject("SaveService").AddComponent<SaveService>();
             StageMenus menus = M3UiBuilder.BuildInto(null, 0f, stageId);

@@ -24,6 +24,9 @@ namespace HacHo
         private GuardSystem _guard;
         private HealthComponent _health;
         private GrappleSystem _grapple;
+        private PlayerItems _items;
+        private InputAction _healPotionAction;
+        private InputAction _qiPotionAction;
         private WeaponHolder _weapon;
         private SpecialMoveRunner _special;
 
@@ -49,6 +52,7 @@ namespace HacHo
             _guard = GetComponent<GuardSystem>();
             _health = GetComponent<HealthComponent>();
             _grapple = GetComponent<GrappleSystem>();
+            _items = GetComponent<PlayerItems>();
             _weapon = GetComponent<WeaponHolder>();
             _special = GetComponent<SpecialMoveRunner>();
             respawnPosition = transform.position;
@@ -126,6 +130,9 @@ namespace HacHo
             _grabAction = _gameplayMap.FindAction("Grab", throwIfNotFound: false);
             _weaponSwitchAction = _gameplayMap.FindAction("WeaponSwitch", throwIfNotFound: false);
             _specialAction = _gameplayMap.FindAction("Special", throwIfNotFound: false);
+            // TODO(thiết kế): the potion buttons (1, 2, LB, LT) are a proposal, not approved yet.
+            _healPotionAction = _gameplayMap.FindAction("UseHealPotion", throwIfNotFound: false);
+            _qiPotionAction = _gameplayMap.FindAction("UseQiPotion", throwIfNotFound: false);
         }
 
         private void Update()
@@ -165,6 +172,12 @@ namespace HacHo
             if (_guard != null)
             {
                 _guard.SetGuardInput(rawGuardHeld, canGuard);
+            }
+
+            if (_items != null && !stunned)
+            {
+                if (_healPotionAction != null && _healPotionAction.WasPressedThisFrame()) _items.TryUseHealPotion();
+                if (_qiPotionAction != null && _qiPotionAction.WasPressedThisFrame()) _items.TryUseQiPotion();
             }
 
             // Allow airborne horizontal drift while doing air kick, otherwise lock movement during grounded attacks/charge/guard/stun

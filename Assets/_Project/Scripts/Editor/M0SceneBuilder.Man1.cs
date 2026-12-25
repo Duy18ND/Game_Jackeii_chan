@@ -19,8 +19,6 @@ namespace HacHo.Editor
             const float start = 4f;
             float length = ArtMan1Builder.LevelLength;
             StageCore core = BuildStageCore(0f, length, start);
-            core.truong.GetComponent<SpecialMoveRunner>().Configure(
-                new[] { core.m2.hoXuatSon, core.m2.hoKhieu }, new string[0]); // stage 1 has no page
             BuildMan1Art(core);
 
             // Built before the content: the arenas register their checkpoints on it.

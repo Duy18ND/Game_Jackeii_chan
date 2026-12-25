@@ -40,7 +40,6 @@ namespace HacHo
         // M5: boat race and stilt walk rewards, also one-time per slot.
         public bool boatRaceRewardClaimed;
         public bool stiltWalkRewardClaimed;
-        public int qiPotionCount;
 
         public string[] unlockedPageIds = Array.Empty<string>();
         public string[] unlockedMoveIds = Array.Empty<string>();
