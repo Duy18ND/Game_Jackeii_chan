@@ -45,6 +45,8 @@ namespace HacHo
                 d => Change(() => s.sfxVolume = GameSettings.StepVolume(s.sfxVolume, d)));
             page.Choice(F("ui.settings.difficulty", Difficulty.ToVietnameseName()), ChangeDifficulty);
             page.Choice(F("ui.settings.drum_icons", OnOff(s.drumIcons)), _ => Change(() => s.drumIcons = !s.drumIcons));
+            page.Choice(F("ui.settings.reduced_flashing", OnOff(s.reducedFlashing)),
+                _ => Change(() => s.reducedFlashing = !s.reducedFlashing));
             page.Choice(F("ui.settings.subtitles", OnOff(s.subtitles)), _ => Change(() => s.subtitles = !s.subtitles));
             page.Button(T("ui.settings.keyboard"), () => OpenKeys(RebindableSlot.Keyboard));
             page.Button(T("ui.settings.gamepad"), () => OpenKeys(RebindableSlot.Gamepad));

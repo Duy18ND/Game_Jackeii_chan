@@ -13,6 +13,7 @@ namespace HacHo
         public float sfxVolume = 1f;
         public bool drumIcons = true;
         public bool subtitles = true;
+        public bool reducedFlashing;
 
         /// <summary>Difficulty offered to a new game; a running session keeps its own in SaveData.</summary>
         public DifficultyLevel difficulty = DifficultyLevel.Normal;

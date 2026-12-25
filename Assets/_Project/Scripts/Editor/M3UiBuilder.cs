@@ -42,6 +42,7 @@ namespace HacHo.Editor
             new GameObject("MainMenu").AddComponent<MainMenuController>().Configure(LoadActions(), table);
 
             M4AudioBuilder.BuildInto(null);
+            new GameObject("DiepFlecks").AddComponent<DiepFlecks>().Configure(M4VfxBuilder.EnsureLibrary());
 
             EditorSceneManager.SaveScene(scene, MainMenuPath);
         }

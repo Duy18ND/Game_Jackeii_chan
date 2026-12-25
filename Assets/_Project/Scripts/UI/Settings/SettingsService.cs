@@ -39,6 +39,7 @@ namespace HacHo
         public static void ApplyAudio()
         {
             AudioListener.volume = Current.masterVolume;
+            VfxSettings.ReducedFlashing = Current.reducedFlashing;
             AudioVolumes.Music = Current.musicVolume; // the master volume is on the listener
             AudioVolumes.Sfx = Current.sfxVolume;
 

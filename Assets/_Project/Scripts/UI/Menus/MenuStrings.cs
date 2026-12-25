@@ -48,6 +48,7 @@ namespace HacHo
             { "ui.settings.sfx", "Hiệu ứng: {0}%" },
             { "ui.settings.difficulty", "Độ khó: {0}" },
             { "ui.settings.drum_icons", "Biểu tượng trống: {0}" },
+            { "ui.settings.reduced_flashing", "Giảm nháy sáng: {0}" },
             { "ui.settings.subtitles", "Phụ đề: {0}" },
             { "ui.settings.keyboard", "Đổi phím bàn phím" },
             { "ui.settings.gamepad", "Đổi nút tay cầm" },
