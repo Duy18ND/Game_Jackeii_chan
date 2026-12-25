@@ -5,6 +5,8 @@ namespace HacHo
     {
         Throw = 0,
         /// <summary>Xích: pull the enemy in close, then go back to bare hands so K can grab.</summary>
-        Pull = 1
+        Pull = 1,
+        /// <summary>Song kiếm: K is the crossed heavy cut; Lam never lets go of her swords.</summary>
+        HeavyAttack = 2
     }
 }

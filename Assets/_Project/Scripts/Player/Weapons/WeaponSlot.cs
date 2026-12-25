@@ -7,6 +7,14 @@ namespace HacHo
         public int Durability { get; private set; }
         public bool IsDrawn { get; private set; }
         public bool HasWeapon => Weapon != null;
+        /// <summary>While true the weapon stays sheathed (duel with Lam, GDD v2 §13.3).</summary>
+        public bool DrawLocked { get; private set; }
+
+        public void SetDrawLocked(bool locked)
+        {
+            DrawLocked = locked;
+            if (locked) IsDrawn = false;
+        }
 
         /// <summary>Put a weapon in the slot (drawn) and hand back whatever it replaced.</summary>
         public void Equip(WeaponDef weapon, int durability, out WeaponDef replaced, out int replacedDurability)
@@ -15,13 +23,13 @@ namespace HacHo
             replacedDurability = Durability;
             Weapon = weapon;
             Durability = weapon == null ? 0 : (durability > 0 ? durability : weapon.maxDurability);
-            IsDrawn = weapon != null;
+            IsDrawn = weapon != null && !DrawLocked;
         }
 
         /// <summary>Q: draw or sheathe. Does nothing with an empty slot.</summary>
         public bool ToggleDrawn()
         {
-            if (!HasWeapon) return false;
+            if (!HasWeapon || DrawLocked) return false;
             IsDrawn = !IsDrawn;
             return true;
         }

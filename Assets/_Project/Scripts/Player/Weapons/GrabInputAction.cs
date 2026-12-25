@@ -5,6 +5,7 @@ namespace HacHo
     {
         Grapple = 0,
         Throw = 1,
-        Pull = 2
+        Pull = 2,
+        HeavyAttack = 3
     }
 }

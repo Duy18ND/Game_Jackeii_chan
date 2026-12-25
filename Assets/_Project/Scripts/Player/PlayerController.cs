@@ -115,6 +115,11 @@ namespace HacHo
             respawnPosition = position;
         }
 
+        /// <summary>
+        /// Same as the respawn after a death, but at once and also while alive (M6-04: thrown by Lam restarts the duel).
+        /// </summary>
+        public void RestartAtCheckpoint() => PerformRespawn();
+
         private void BindActions()
         {
             if (inputActions == null) return;

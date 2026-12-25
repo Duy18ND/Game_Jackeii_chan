@@ -35,6 +35,7 @@ namespace HacHo
         private bool _crouchRequested;
         private float _coyoteTimer;
         private float _jumpBufferTimer;
+        private int _airJumpsUsed;
         private float _knockbackVelocityX;
         private bool _movementLocked;
         private float _slowMultiplier = 1f;
@@ -193,6 +194,7 @@ namespace HacHo
             if (IsGrounded)
             {
                 _coyoteTimer = config.coyoteTime;
+                _airJumpsUsed = 0;
             }
             else
             {
@@ -235,6 +237,13 @@ namespace HacHo
                 _velocity.y = config.JumpVelocity;
                 IsGrounded = false;
                 _coyoteTimer = 0f;
+                _jumpBufferTimer = 0f;
+            }
+            else if (!_movementLocked && _jumpBufferTimer > 0f && !IsGrounded && _coyoteTimer <= 0f
+                && MovementConfig.CanAirJump(config.maxJumps, _airJumpsUsed))
+            {
+                _velocity.y = config.JumpVelocity;
+                _airJumpsUsed++;
                 _jumpBufferTimer = 0f;
             }
 

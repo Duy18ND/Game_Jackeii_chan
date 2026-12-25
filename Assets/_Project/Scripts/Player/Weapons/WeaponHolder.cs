@@ -37,6 +37,7 @@ namespace HacHo
         public int Durability => _slot.Durability;
         public bool HasWeapon => _slot.HasWeapon;
         public bool IsDrawn => _slot.IsDrawn;
+        public bool IsDrawLocked => _slot.DrawLocked;
 
         public event Action OnWeaponChanged;
 
@@ -85,6 +86,8 @@ namespace HacHo
 
         private void Update()
         {
+            if (_slot.DrawLocked) return;
+
             var pickups = WeaponPickup2D.Active;
             Vector3 pos = transform.position;
             for (int i = pickups.Count - 1; i >= 0; i--)
@@ -118,7 +121,7 @@ namespace HacHo
         /// <summary>Q: swap with a weapon underfoot when the slot is full, otherwise draw or sheathe.</summary>
         public bool TryToggleOrSwap()
         {
-            if (!CanAct(requireGrounded: false)) return false;
+            if (_slot.DrawLocked || !CanAct(requireGrounded: false)) return false;
 
             if (_slot.HasWeapon)
             {
@@ -150,9 +153,22 @@ namespace HacHo
 
             if (!CanAct(requireGrounded: true)) return true;
 
-            if (action == GrabInputAction.Pull) PullEnemy(weapon);
+            if (action == GrabInputAction.HeavyAttack)
+            {
+                if (_combo != null) _combo.TryPerformAttack(weapon.heavyAttack);
+            }
+            else if (action == GrabInputAction.Pull) PullEnemy(weapon);
             else Throw(weapon);
             return true;
+        }
+
+        /// <summary>Sheathes the weapon and keeps it sheathed (no draw, swap or pickup) until unlocked.</summary>
+        public void SetDrawLocked(bool locked)
+        {
+            if (_slot.DrawLocked == locked) return;
+            if (locked && _slot.IsDrawn && _combo != null) _combo.CancelCurrentAttack();
+            _slot.SetDrawLocked(locked);
+            RefreshState();
         }
 
         public void Equip(WeaponDef weapon, int durability)
