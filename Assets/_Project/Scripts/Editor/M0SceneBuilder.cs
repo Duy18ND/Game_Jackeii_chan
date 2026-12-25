@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 namespace HacHo.Editor
 {
     /// <summary>
-    /// Auto-builds and opens the complete GDD v2 M0 + M1 grey-box scene (Man1_HaDe.unity):
+    /// Auto-builds and opens the complete GDD v2 M0 + M1 grey-box practice strip (M0_SanTap.unity):
     /// M0 movement/combo/guard/parry/charge + M1 Grapple, 4 Drum Cues, InnerEnergy, Parry Seal,
     /// EnemyDirector (3/4/5 & 1 during grapple), all 5 Lính Bóng variants, and hidden Tâm.
     /// </summary>
@@ -17,9 +17,9 @@ namespace HacHo.Editor
     public static partial class M0SceneBuilder
     {
         private const string VersionPrefKey = "HacHo_M0_AutoBuildVersion";
-        private const string CurrentBuildVersion = "M2_boss_v1"; // enemy weapon drops, autosave after the locked area, M2 test scene
+        private const string CurrentBuildVersion = "M3_man1_v1"; // practice strip moved to M0_SanTap, full stage 1 in Man1_HaDe, rest village, main menu
 
-        private const string ScenePath = "Assets/_Project/Scenes/Man1_HaDe.unity";
+        private const string ScenePath = "Assets/_Project/Scenes/M0_SanTap.unity";
         private const string WhiteSpritePath = "Assets/_Project/Art/Sprites/pixel_white.png";
         private const string MovementConfigPath = "Assets/_Project/Data/TruongMovementConfig.asset";
         private const string GuardConfigPath = "Assets/_Project/Data/TruongGuardConfig.asset";
@@ -54,13 +54,12 @@ namespace HacHo.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             if (EditorPrefs.GetString(VersionPrefKey, "") == CurrentBuildVersion) return;
 
-            BuildM2TestScene(); // also builds Man1_HaDe
-            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            BuildAllScenes();
             EditorPrefs.SetString(VersionPrefKey, CurrentBuildVersion);
         }
 
-        [MenuItem("HacHo/M1/Dựng lại Scene Man1_HaDe (M0 + M1 5 Lính Bóng)", priority = 9)]
-        [MenuItem("HacHo/M0/Dựng lại toàn bộ Scene Man1_HaDe (GDD v2 M0)", priority = 10)]
+        [MenuItem("HacHo/M1/Dựng lại sân tập (M0 + M1 5 Lính Bóng)", priority = 9)]
+        [MenuItem("HacHo/M0/Dựng lại sân tập (GDD v2 M0)", priority = 10)]
         public static void BuildFullM0Scene()
         {
             Sprite whiteSprite = EnsureWhitePixelSprite();
@@ -176,7 +175,7 @@ namespace HacHo.Editor
             // M3-05/06: wallet, breakables and the start rest hut. StoryPanelPlayer waits for a pause flow.
             truong.AddComponent<CoinWallet>();
             truong.AddComponent<CoinSaveBinding>();
-            new GameObject("SaveService").AddComponent<SaveService>();
+            // No SaveService: the practice strip must not overwrite a play-through save.
             BuildBreakables(whiteSprite);
             BuildSaveStation(whiteSprite, new Vector2(2f, 0f), "man1_ha_de", "man1_khu1_dau");
 
@@ -219,7 +218,7 @@ namespace HacHo.Editor
                 SceneView.lastActiveSceneView.Repaint();
             }
 
-            Debug.Log("[HacHo] ĐÃ DỰNG XONG SCENE MAN1_HADE (M0 + M1 ĐỦ 5 LÍNH BÓNG, VẬT, 4 NHỊP TRỐNG, HÓA GIẢI DẤU SON, NỘI KHÍ 3 VẠCH, TÂM ẨN)!");
+            Debug.Log("[HacHo] ĐÃ DỰNG XONG SÂN TẬP (M0 + M1 ĐỦ 5 LÍNH BÓNG, VẬT, 4 NHỊP TRỐNG, HÓA GIẢI DẤU SON, NỘI KHÍ 3 VẠCH, TÂM ẨN)!");
         }
 
         /// <summary>Fills EnemyDef.dropWeapon from dropWeaponId; keeps a weapon chosen by hand.</summary>

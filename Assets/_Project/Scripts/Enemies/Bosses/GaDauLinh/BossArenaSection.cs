@@ -9,7 +9,7 @@ namespace HacHo
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
     [RequireComponent(typeof(BossMinionSquad))]
-    public class BossArenaSection : MonoBehaviour
+    public class BossArenaSection : MonoBehaviour, IStageClearSource
     {
         [SerializeField] private string sectionLabel = "Trùm: Gã Đầu Lĩnh";
 

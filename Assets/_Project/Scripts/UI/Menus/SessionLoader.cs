@@ -23,7 +23,10 @@ namespace HacHo
         {
             if (_pending || service == null || service.Session == null) return false;
 
-            string scene = MenuCatalog.SceneOfStage(service.Session.stageId);
+            // A save made in the rest village goes back there, not into the finished stage.
+            string scene = service.Session.checkpointId == RestVillageFlow.VillageCheckpointId
+                ? RestVillageFlow.VillageSceneName
+                : MenuCatalog.SceneOfStage(service.Session.stageId);
             if (scene == null || !Application.CanStreamedLevelBeLoaded(scene)) return false;
 
             _pending = true;
