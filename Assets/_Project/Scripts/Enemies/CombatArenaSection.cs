@@ -8,7 +8,7 @@ namespace HacHo
     /// Kept inside Scripts/Enemies/ to stay strictly outside Claude Code's Stage/ lock.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
-    public class CombatArenaSection : MonoBehaviour, IStageClearSource
+    public class CombatArenaSection : MonoBehaviour, IStageClearSource, ICheckpointSkip
     {
         [SerializeField] private string sectionLabel = "Đoạn khóa M1 (5 Lính Bóng)";
 

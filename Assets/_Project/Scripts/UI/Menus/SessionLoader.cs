@@ -65,7 +65,7 @@ namespace HacHo
 
             foreach (GameObject root in scene.GetRootGameObjects())
             {
-                foreach (CombatArenaSection arena in root.GetComponentsInChildren<CombatArenaSection>(true))
+                foreach (ICheckpointSkip arena in root.GetComponentsInChildren<ICheckpointSkip>(true))
                     arena.SkipIfBehind(position.x);
             }
         }

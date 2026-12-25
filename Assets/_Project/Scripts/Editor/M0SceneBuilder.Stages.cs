@@ -19,6 +19,7 @@ namespace HacHo.Editor
             M3StoryDataBuilder.EnsureAll();
             BuildM2TestScene(); // also the practice strip and every shared data asset
             BuildMan1Scene();
+            BuildMan2Scene();
             M3UiBuilder.BuildMainMenuScene();
             M3UiBuilder.AddScenesToBuildSettings();
             M3RestBuilder.BuildRestScene(); // last: it adds the stage scenes that exist to the build settings
@@ -163,7 +164,7 @@ namespace HacHo.Editor
         }
 
         /// <summary>Autosave after a fight; "Chơi tiếp" puts Truong at exitX. Call after BuildStageSystems.</summary>
-        private static void SaveWhenCleared(CombatArenaSection section, string stageId, string checkpointId, float exitX)
+        private static void SaveWhenCleared(MonoBehaviour section, string stageId, string checkpointId, float exitX)
         {
             section.gameObject.AddComponent<SaveOnAreaCleared>().Configure(section, stageId, checkpointId);
             RegisterCheckpoint(checkpointId, exitX);

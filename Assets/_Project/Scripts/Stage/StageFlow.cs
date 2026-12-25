@@ -19,7 +19,13 @@ namespace HacHo
         [Tooltip("Notebook entries earned by finishing the stage.")]
         [SerializeField] private string[] charactersMet = System.Array.Empty<string>();
 
+        [Tooltip("0 = the stage ends with the fight. Otherwise Truong walks on to this x first.")]
+        [SerializeField] private float exitX;
+        [Tooltip("Page the plot gives here; handed over at the end if its pickup was missed.")]
+        [SerializeField] private string plotPageId = "";
+
         private IStageClearSource _source;
+        private bool _waitingForExit;
         private bool _finished;
         private bool _storyFreeze;
 
@@ -36,6 +42,13 @@ namespace HacHo
             charactersMet = characters ?? System.Array.Empty<string>();
         }
 
+        /// <summary>For a last fight that leaves rewards on the ground.</summary>
+        public void EndPastFight(float x, string pageId)
+        {
+            exitX = x;
+            plotPageId = pageId;
+        }
+
         /// <summary>The opening plays only when the stage starts from its beginning.</summary>
         public static bool PlaysOpening(SaveData session) =>
             session == null || string.IsNullOrEmpty(session.checkpointId);
@@ -45,6 +58,12 @@ namespace HacHo
         {
             if (_finished) return;
             _finished = true;
+            _waitingForExit = false;
+            if (!string.IsNullOrEmpty(plotPageId) && player != null && player.TryGetComponent(out SpecialMoveRunner moves))
+            {
+                moves.CollectPage(plotPageId);
+            }
+
             foreach (string id in charactersMet) NotebookLog.RecordCharacter(id);
             PlayStory(closing);
             if (menus != null) menus.ShowStageSummary(); // waits for the story
@@ -54,14 +73,14 @@ namespace HacHo
         private void OnEnable()
         {
             _source = lastFight as IStageClearSource;
-            if (_source != null) _source.OnCleared += Finish;
+            if (_source != null) _source.OnCleared += HandleFightWon;
             if (menus != null) menus.OnSummaryClosed += GoOn;
             if (story != null) story.OnFinished += EndStory;
         }
 
         private void OnDisable()
         {
-            if (_source != null) _source.OnCleared -= Finish;
+            if (_source != null) _source.OnCleared -= HandleFightWon;
             if (menus != null) menus.OnSummaryClosed -= GoOn;
             if (story != null) story.OnFinished -= EndStory;
             EndStory();
@@ -72,6 +91,17 @@ namespace HacHo
         {
             SaveService service = SaveService.Active;
             if (PlaysOpening(service != null ? service.Session : null)) PlayStory(opening);
+        }
+
+        private void HandleFightWon()
+        {
+            if (exitX > 0f) _waitingForExit = true;
+            else Finish();
+        }
+
+        private void Update()
+        {
+            if (_waitingForExit && player != null && player.transform.position.x >= exitX) Finish();
         }
 
         private void PlayStory(StorySequenceDef sequence)

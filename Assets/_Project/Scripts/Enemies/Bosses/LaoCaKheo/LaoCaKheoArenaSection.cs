@@ -8,7 +8,7 @@ namespace HacHo
     /// water in phase 2, rolls Tâm back when Truong dies and leaves a gậy tre behind.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
-    public class LaoCaKheoArenaSection : MonoBehaviour, ITidePauser
+    public class LaoCaKheoArenaSection : MonoBehaviour, ITidePauser, IStageClearSource, ICheckpointSkip
     {
         [SerializeField] private string sectionLabel = "Trùm: Lão Cà Kheo";
 
@@ -46,6 +46,11 @@ namespace HacHo
 
         /// <summary>Raised once after the fight, in the frame Truong's controls are free for a story sequence.</summary>
         public event Action OnCleared;
+
+        public void SkipIfBehind(float checkpointX)
+        {
+            if (!IsActive && CombatArenaSection.IsBehindCheckpoint(checkpointX, centerX)) IsCleared = true;
+        }
 
         public void Configure(StageCameraController cam, float arenaCenterX, float triggerX, Vector2 respawnPoint,
             BoxCollider2D leftBoundary, BoxCollider2D rightBoundary, PlayerController playerRef, LaoCaKheoBrain bossBrain,

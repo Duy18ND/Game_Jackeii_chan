@@ -5,11 +5,12 @@ namespace HacHo
     /// <summary>Autosaves when a locked combat area is cleared (GDD v2 §9: save at the end of each area).</summary>
     public class SaveOnAreaCleared : MonoBehaviour
     {
-        [SerializeField] private CombatArenaSection section;
+        [Tooltip("Must implement IStageClearSource.")]
+        [SerializeField] private MonoBehaviour section;
         [SerializeField] private string stageId = "man1_ha_de";
         [SerializeField] private string checkpointId = "";
 
-        public void Configure(CombatArenaSection arena, string stage, string checkpoint)
+        public void Configure(MonoBehaviour arena, string stage, string checkpoint)
         {
             section = arena;
             stageId = stage;
@@ -18,12 +19,12 @@ namespace HacHo
 
         private void OnEnable()
         {
-            if (section != null) section.OnCleared += Save;
+            if (section is IStageClearSource source) source.OnCleared += Save;
         }
 
         private void OnDisable()
         {
-            if (section != null) section.OnCleared -= Save;
+            if (section is IStageClearSource source) source.OnCleared -= Save;
         }
 
         private void Save()

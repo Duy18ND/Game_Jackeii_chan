@@ -362,7 +362,8 @@ namespace HacHo
                 // Spare count lives in TamService until a save captures it.
                 if (TamService.Active != null) data.SetTam(TamService.Active.CaptureSnapshot());
                 NotebookLog.Add(ref data.completedStageIds, stageId);
-                SaveService.Active.Autosave(stageId, data.checkpointId);
+                // Quitting on this screen continues in the rest village, not before the last fight.
+                SaveService.Active.Autosave(stageId, RestVillageFlow.VillageCheckpointId);
             }
 
             StageSummary summary = StageSummary.Build(data, stageId, _baseline);

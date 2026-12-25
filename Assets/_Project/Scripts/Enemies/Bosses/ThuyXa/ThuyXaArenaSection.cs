@@ -7,7 +7,7 @@ namespace HacHo
     /// M5-03: the fight on two boats in the middle of the river. Same duties as BossArenaSection: locks camera and
     /// walls, shows the HP bar, rolls Tâm back and restarts the phase when Truong dies, drops the rewards afterwards.
     /// </summary>
-    public class ThuyXaArenaSection : MonoBehaviour
+    public class ThuyXaArenaSection : MonoBehaviour, IStageClearSource
     {
         [SerializeField] private string sectionLabel = "Trùm: Thủy Xà";
 

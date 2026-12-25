@@ -118,6 +118,16 @@ namespace HacHo.Editor
                 actions, normalGrapple, player, progress);
         }
 
+        /// <summary>The optional wrestling ring of a later stage; questId keeps its reward separate.</summary>
+        public static FriendlyMatchRing BuildStageRingInto(Transform parent, float originX, Sprite sprite,
+            InputActionAsset actions, GrappleConfig normalGrapple, PlayerController player, VillageProgress progress,
+            string objectName, string questId, string title)
+        {
+            GameObject root = CreateRing(objectName, parent, originX, sprite);
+            FriendlyWrestler rival = BuildWrestler("DoVat", root.transform, sprite, 2.5f, DongHoPalette.XanhCham);
+            return AddMatch(root, new[] { rival }, questId, true, title, actions, normalGrapple, player, progress);
+        }
+
         /// <summary>One screen-wide locked arena centred on originX with two villagers and two guards each.</summary>
         public static VillagerRescueQuest BuildRescueInto(Transform parent, float originX, Sprite sprite,
             MovementConfig moveConfig, EnemyDef guardA, EnemyDef guardB, StageCameraController cam,
