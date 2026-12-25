@@ -17,6 +17,9 @@ namespace HacHo
 
         private readonly HashSet<string> _pages = new HashSet<string>();
 
+        private readonly PageLedger _ledger = new PageLedger();
+        private SaveService _service;
+
         private ComboRunner _combo;
         private FighterMotor _motor;
         private InnerEnergy _energy;
@@ -42,8 +45,20 @@ namespace HacHo
             if (_motor != null) _lastFacing = _motor.FacingDirection;
         }
 
+        private void OnEnable() => Bind(SaveService.Active);
+
+        private void Start()
+        {
+            Bind(SaveService.Active);
+            // A scene loaded without ApplySession still gets the pages of the running session.
+            if (_service != null && _service.Session != null) _ledger.Reset(_service.Session);
+        }
+
+        private void OnDisable() => Bind(null);
+
         private void Update()
         {
+            if (!ReferenceEquals(_service, SaveService.Active)) Bind(SaveService.Active);
             if (_motor == null || _motor.FacingDirection == _lastFacing) return;
             _lastFacing = _motor.FacingDirection;
             _turnTime = Time.time;
@@ -54,7 +69,35 @@ namespace HacHo
             if (!string.IsNullOrEmpty(pageId)) _pages.Add(pageId);
         }
 
-        public bool HasPage(string pageId) => _pages.Contains(pageId);
+        public bool HasPage(string pageId) => _pages.Contains(pageId) || _ledger.Has(pageId);
+
+        /// <summary>True once the page was picked up (start grants do not count).</summary>
+        public bool HasCollected(string pageId) => _ledger.Has(pageId);
+
+        /// <summary>A page pickup: unlocks the move and records it in the save. False if already held.</summary>
+        public bool CollectPage(string pageId)
+        {
+            if (!_ledger.Collect(pageId)) return false;
+            if (_service != null && _service.Session != null) _ledger.CaptureInto(_service.Session);
+            return true;
+        }
+
+        private void Bind(SaveService service)
+        {
+            if (ReferenceEquals(_service, service)) return;
+
+            if (!ReferenceEquals(_service, null))
+            {
+                _service.OnCapture -= _ledger.CaptureInto;
+                _service.OnApply -= _ledger.Reset;
+            }
+
+            _service = service;
+            if (ReferenceEquals(_service, null)) return;
+
+            _service.OnCapture += _ledger.CaptureInto;
+            _service.OnApply += _ledger.Reset;
+        }
 
         public bool TryUseSpecial(float moveX, bool down)
         {

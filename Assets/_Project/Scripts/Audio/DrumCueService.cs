@@ -160,7 +160,8 @@ namespace HacHo
             _procParryClack = SynthesizePattern("Sfx_ParryClack", 0.14f, new[] { 0.00f }, baseFreq: 420f, rimMix: 0.65f, decay: 38f);
         }
 
-        private static AudioClip SynthesizePattern(
+        /// <summary>Also used by Chú Kép's temporary drum loops.</summary>
+        internal static AudioClip SynthesizePattern(
             string clipName,
             float totalSeconds,
             float[] hitTimes,
