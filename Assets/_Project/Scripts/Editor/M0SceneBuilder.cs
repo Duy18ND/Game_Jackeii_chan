@@ -14,10 +14,10 @@ namespace HacHo.Editor
     /// EnemyDirector (3/4/5 & 1 during grapple), all 5 Lính Bóng variants, and hidden Tâm.
     /// </summary>
     [InitializeOnLoad]
-    public static class M0SceneBuilder
+    public static partial class M0SceneBuilder
     {
         private const string VersionPrefKey = "HacHo_M0_AutoBuildVersion";
-        private const string CurrentBuildVersion = "M3_pickups_v1"; // coin wallet, breakables, rest hut save (M3-05/06); M2 weapons kept
+        private const string CurrentBuildVersion = "M2_boss_v1"; // enemy weapon drops, autosave after the locked area, M2 test scene
 
         private const string ScenePath = "Assets/_Project/Scenes/Man1_HaDe.unity";
         private const string WhiteSpritePath = "Assets/_Project/Art/Sprites/pixel_white.png";
@@ -54,7 +54,8 @@ namespace HacHo.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode) return;
             if (EditorPrefs.GetString(VersionPrefKey, "") == CurrentBuildVersion) return;
 
-            BuildFullM0Scene();
+            BuildM2TestScene(); // also builds Man1_HaDe
+            EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
             EditorPrefs.SetString(VersionPrefKey, CurrentBuildVersion);
         }
 
@@ -120,6 +121,9 @@ namespace HacHo.Editor
                 primary: atkLbPunch1, secondary: null, lungeSpeed: 0f, canGuard: false,
                 bodyColor: DongHoPalette.XanhCham, accentColor: DongHoPalette.XanhLa);
 
+            M2DataBuilder.Content m2 = M2DataBuilder.EnsureAll();
+            LinkDropWeapons(m2, defDao, defGay);
+
             Scene scene = File.Exists(ScenePath)
                 ? EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single)
                 : EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -166,7 +170,6 @@ namespace HacHo.Editor
                 atkDaBay);
 
             // M2-01/02/08: weapons, special moves and two test pickups
-            M2DataBuilder.Content m2 = M2DataBuilder.EnsureAll();
             M2DataBuilder.AddToTruong(truong, whiteSprite, m2);
             M2DataBuilder.BuildPickups(whiteSprite, m2);
 
@@ -217,6 +220,21 @@ namespace HacHo.Editor
             }
 
             Debug.Log("[HacHo] ĐÃ DỰNG XONG SCENE MAN1_HADE (M0 + M1 ĐỦ 5 LÍNH BÓNG, VẬT, 4 NHỊP TRỐNG, HÓA GIẢI DẤU SON, NỘI KHÍ 3 VẠCH, TÂM ẨN)!");
+        }
+
+        /// <summary>Fills EnemyDef.dropWeapon from dropWeaponId; keeps a weapon chosen by hand.</summary>
+        private static void LinkDropWeapons(M2DataBuilder.Content content, params EnemyDef[] defs)
+        {
+            foreach (EnemyDef def in defs)
+            {
+                if (def == null || def.dropWeapon != null) continue;
+                foreach (WeaponDef weapon in new[] { content.gayTre, content.con, content.xich, content.dao })
+                {
+                    if (weapon == null || weapon.weaponId != def.dropWeaponId) continue;
+                    def.dropWeapon = weapon;
+                    EditorUtility.SetDirty(def);
+                }
+            }
         }
 
         private static Camera EnsureCameraAndLight()
@@ -608,6 +626,9 @@ namespace HacHo.Editor
                 spawns,
                 playerTarget.GetComponent<PlayerController>(),
                 36f);
+
+            // GDD v2 §9: autosave at the end of the area.
+            arenaGo.AddComponent<SaveOnAreaCleared>().Configure(section, "man1_ha_de", "man1_khu1_cuoi");
         }
 
         private static void BuildBreakables(Sprite sprite)
