@@ -30,7 +30,8 @@ namespace HacHo
         public const float RaftRight = 7f;
         public const float RaftRestTop = 0.35f;
         public const float RaftFreeboard = 0.2f;
-        public const float BeamLeft = 7.6f;
+        /// <summary>A full body width past the raft: a rider on its edge must not be lifted into the beam.</summary>
+        public const float BeamLeft = 8.2f;
         /// <summary>Past the water, so he can always drop down on the far side.</summary>
         public const float BeamRight = 15f;
         public const float BeamTop = 4.4f;

@@ -66,8 +66,18 @@ namespace HacHo
                 playerHealth.SetMaxHealth(raised, refill: false);
                 playerHealth.Heal(raised - before);
             }
-            if (_service != null) HandleCapture(_service.Session);
+            SaveNow();
             Refresh();
+        }
+
+        /// <summary>
+        /// The arena's own autosave listens to the same event and may run first; without this second write the
+        /// rescue would be lost on "Chơi tiếp", which skips the cleared arena.
+        /// </summary>
+        private void SaveNow()
+        {
+            SaveData session = _service != null ? _service.Session : null;
+            if (session != null) _service.Autosave(session.stageId, session.checkpointId);
         }
 
         private void Refresh()
