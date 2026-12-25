@@ -15,6 +15,12 @@ namespace HacHo
         [SerializeField] private SpriteRenderer innerSealRenderer;
         [SerializeField] private SpriteRenderer accentCrossRenderer;
 
+        [Header("M4-05: woodcut seal strip (replaces the three squares when set)")]
+        [SerializeField] private Sprite[] sealFrames;
+        [SerializeField] private float sealScale = 0.7f;
+        [SerializeField, Range(0f, 1f)] private float reducedFlashingAlpha = 0.7f;
+
+        private SpriteRenderer _sealRenderer;
         private float _timer;
         private bool _playing;
 
@@ -32,7 +38,39 @@ namespace HacHo
 
         private void Awake()
         {
+            EnsureSealRenderer();
             SetVisible(false);
+        }
+
+        /// <summary>M4-05: use the carved seal sprite strip instead of the placeholder squares.</summary>
+        public void SetSealFrames(Sprite[] frames)
+        {
+            sealFrames = frames;
+            if (!Application.isPlaying) return;
+            EnsureSealRenderer();
+            SetVisible(_playing);
+        }
+
+        private bool UsesSeal => _sealRenderer != null && sealFrames != null && sealFrames.Length > 0;
+
+        private void EnsureSealRenderer()
+        {
+            if (_sealRenderer != null || sealFrames == null || sealFrames.Length == 0) return;
+            _sealRenderer = CreatePart("Seal_Woodcut", sealFrames[0], Vector2.one, Color.white, 32);
+            _sealRenderer.enabled = false;
+        }
+
+        private void AnimateSeal(float progress)
+        {
+            bool calm = VfxPlayer.Active != null ? VfxPlayer.Active.ReducedFlashing : VfxSettings.ReducedFlashing;
+            int index = Mathf.Min(sealFrames.Length - 1, (int)(progress * sealFrames.Length));
+            _sealRenderer.sprite = sealFrames[calm ? Mathf.Min(1, sealFrames.Length - 1) : index];
+            transform.localRotation = Quaternion.identity;
+            // Stamped down: starts large and settles.
+            float press = Mathf.Clamp01(progress * 6f);
+            transform.localScale = Vector3.one * (sealScale * (calm ? 1f : Mathf.Lerp(1.35f, 1f, press)));
+            float alpha = progress < 0.6f ? 1f : Mathf.Lerp(1f, 0f, (progress - 0.6f) / 0.4f);
+            _sealRenderer.color = new Color(1f, 1f, 1f, alpha * (calm ? reducedFlashingAlpha : 1f));
         }
 
         public void TriggerAt(Vector3 worldPosition)
@@ -44,6 +82,7 @@ namespace HacHo
             _playing = true;
             SetVisible(true);
             SetAlpha(1f);
+            if (UsesSeal) AnimateSeal(0f);
         }
 
         private void Update()
@@ -59,6 +98,11 @@ namespace HacHo
             }
 
             float progress = 1f - Mathf.Clamp01(_timer / Mathf.Max(0.01f, durationSeconds));
+            if (UsesSeal)
+            {
+                AnimateSeal(progress);
+                return;
+            }
             float scaleT = Mathf.Clamp01(progress * 3.5f);
             float scale = Mathf.Lerp(startScale, peakScale, 1f - (1f - scaleT) * (1f - scaleT));
             transform.localScale = Vector3.one * scale;
@@ -81,9 +125,11 @@ namespace HacHo
 
         private void SetVisible(bool visible)
         {
-            if (outerFrameRenderer != null) outerFrameRenderer.enabled = visible;
-            if (innerSealRenderer != null) innerSealRenderer.enabled = visible;
-            if (accentCrossRenderer != null) accentCrossRenderer.enabled = visible;
+            bool squares = visible && !UsesSeal;
+            if (outerFrameRenderer != null) outerFrameRenderer.enabled = squares;
+            if (innerSealRenderer != null) innerSealRenderer.enabled = squares;
+            if (accentCrossRenderer != null) accentCrossRenderer.enabled = squares;
+            if (_sealRenderer != null) _sealRenderer.enabled = visible && UsesSeal;
         }
 
         private void SetAlpha(float alpha)

@@ -22,6 +22,8 @@ namespace HacHo.Editor
     /// The HD map art under Assets/_Project/Art/MapHD/ (full-size Flow originals, export_to_unity.py --hd; the look
     /// the game uses since 23/12/2026) follows the same kinds with PPU 56 (same world size as the pixel twin),
     /// Bilinear, high-quality compression, no mipmaps; its Ground/ strips are one Strip sprite each (no tiles).
+    /// Effects under Art/VFX/ (Tools/vfx/make_vfx.py): PPU 56, Bilinear, high-quality compression, no mipmaps;
+    /// name_Nf.png strips are sliced into N cells name_0..name_{N-1}. Dust and mud pivot on their ground line.
     /// Other folders under Art/ (Sprites/, UI/, Story/) are left alone.
     /// Bump <see cref="RulesVersion"/> when a rule changes so Unity reimports the map art.
     /// </summary>
@@ -32,7 +34,8 @@ namespace HacHo.Editor
         public const int PixelsPerUnit = 16;
         public const int HdPixelsPerUnit = 56; // 16 * 3.5, the HD export scale (Tools/pixel/hd.py)
         public const int TileSize = 16;
-        private const uint RulesVersion = 3; // v3: HD map art (MapHD/)
+        private const uint RulesVersion = 4; // v3: HD map art (MapHD/), v4: VFX strips (VFX/)
+        public const string VfxRoot = "Assets/_Project/Art/VFX/";
 
         /// <summary>Build targets of the game (GDD: PC + WebGL). An override here could compress or shrink the art.</summary>
         private static readonly string[] BuildPlatforms = { "Standalone", "WebGL" };
@@ -44,6 +47,29 @@ namespace HacHo.Editor
         public static bool IsMapArt(string path) =>
             (path.StartsWith(MapRoot, StringComparison.Ordinal) || IsHd(path)) &&
             path.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
+
+        public static bool IsVfxArt(string path) =>
+            path.StartsWith(VfxRoot, StringComparison.Ordinal) &&
+            path.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
+
+        /// <summary>N of a "name_Nf" strip file name, 1 for a single image.</summary>
+        public static int VfxFrameCount(string path)
+        {
+            string file = Path.GetFileNameWithoutExtension(path);
+            int underscore = file.LastIndexOf('_');
+            if (underscore < 0 || !file.EndsWith("f", StringComparison.Ordinal)) return 1;
+            string digits = file.Substring(underscore + 1, file.Length - underscore - 2);
+            return int.TryParse(digits, out int n) && n > 1 ? n : 1;
+        }
+
+        /// <summary>Pivot height as a fraction of the cell: the ground line drawn by make_vfx.py.</summary>
+        public static float VfxPivotY(string path)
+        {
+            string file = Path.GetFileNameWithoutExtension(path);
+            if (file.StartsWith("mud_splash", StringComparison.Ordinal)) return 16f / 140f;
+            if (file.StartsWith("dust_", StringComparison.Ordinal)) return 8f / 84f;
+            return 0.5f;
+        }
 
         public static bool IsHd(string path) => path.StartsWith(MapHdRoot, StringComparison.Ordinal);
 
@@ -60,6 +86,12 @@ namespace HacHo.Editor
 
         private void OnPreprocessTexture()
         {
+            if (IsVfxArt(assetPath))
+            {
+                ImportVfx((TextureImporter)assetImporter);
+                return;
+            }
+
             if (!IsMapArt(assetPath)) return;
 
             var importer = (TextureImporter)assetImporter;
@@ -91,6 +123,71 @@ namespace HacHo.Editor
             importer.SetTextureSettings(settings);
 
             if (kind == Kind.GroundTiles) SliceIntoTiles(importer);
+        }
+
+        private void ImportVfx(TextureImporter importer)
+        {
+            int frames = VfxFrameCount(assetPath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = frames > 1 ? SpriteImportMode.Multiple : SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = HdPixelsPerUnit;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.sRGBTexture = true;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.isReadable = false;
+            importer.maxTextureSize = 2048;
+            ClearPlatformOverrides(importer);
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.Tight; // less overdraw on Switch
+            settings.spriteAlignment = (int)SpriteAlignment.Center;
+            settings.spriteGenerateFallbackPhysicsShape = false;
+            importer.SetTextureSettings(settings);
+
+            if (frames > 1) SliceStrip(importer, frames);
+        }
+
+        private void SliceStrip(TextureImporter importer, int frames)
+        {
+            if (!TryReadPngSize(assetPath, out int width, out int height) || width % frames != 0)
+            {
+                Debug.LogWarning($"[HacHo Art] {assetPath}: không cắt được dải {frames} khung.");
+                return;
+            }
+
+            string file = Path.GetFileNameWithoutExtension(assetPath);
+            string baseName = file.Substring(0, file.LastIndexOf('_'));
+            var factory = new SpriteDataProviderFactories();
+            factory.Init();
+            ISpriteEditorDataProvider provider = factory.GetSpriteEditorDataProviderFromObject(importer);
+            provider.InitSpriteEditorDataProvider();
+
+            int cell = width / frames;
+            var rects = new SpriteRect[frames];
+            var pairs = new List<SpriteNameFileIdPair>(frames);
+            for (int i = 0; i < frames; i++)
+            {
+                string name = $"{baseName}_{i}";
+                rects[i] = new SpriteRect
+                {
+                    name = name,
+                    rect = new Rect(i * cell, 0, cell, height),
+                    alignment = SpriteAlignment.Custom,
+                    pivot = new Vector2(0.5f, VfxPivotY(assetPath)),
+                    border = Vector4.zero,
+                    spriteID = StableGuid(baseName + "/" + name),
+                };
+                pairs.Add(new SpriteNameFileIdPair(name, rects[i].spriteID));
+            }
+
+            provider.SetSpriteRects(rects);
+            provider.GetDataProvider<ISpriteNameFileIdDataProvider>()?.SetNameFileIdPairs(pairs);
+            provider.Apply();
         }
 
         /// <summary>Builds use the default settings above, never a platform override.
