@@ -57,6 +57,21 @@ namespace HacHo
             return new TamSnapshot(tamScore, sparedEnemiesCount, overkillCount, rescuedVillagersCount);
         }
 
+        public bool HasCompletedQuest(string questId)
+        {
+            return completedQuestIds != null && Array.IndexOf(completedQuestIds, questId) >= 0;
+        }
+
+        /// <summary>Records a finished quest once; false when it was already there or the id is empty.</summary>
+        public bool AddCompletedQuest(string questId)
+        {
+            if (string.IsNullOrEmpty(questId) || HasCompletedQuest(questId)) return false;
+            completedQuestIds ??= Array.Empty<string>();
+            Array.Resize(ref completedQuestIds, completedQuestIds.Length + 1);
+            completedQuestIds[completedQuestIds.Length - 1] = questId;
+            return true;
+        }
+
         /// <summary>Replaces null strings and arrays so readers never have to null-check.</summary>
         public void Sanitize()
         {
