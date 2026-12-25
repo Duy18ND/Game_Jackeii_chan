@@ -38,6 +38,8 @@ namespace HacHo
         public string[] unlockedMoveIds = Array.Empty<string>();
         public string[] unlockedGrappleIds = Array.Empty<string>();
         public string[] completedQuestIds = Array.Empty<string>();
+        // Quest items picked up, as "questId:itemId". Missing in older saves, which read as empty.
+        public string[] collectedItemIds = Array.Empty<string>();
 
         public double playTimeSeconds;
         public long savedAtUtcTicks;
@@ -65,6 +67,7 @@ namespace HacHo
             unlockedMoveIds ??= Array.Empty<string>();
             unlockedGrappleIds ??= Array.Empty<string>();
             completedQuestIds ??= Array.Empty<string>();
+            collectedItemIds ??= Array.Empty<string>();
             bestPotCount = Math.Max(0, bestPotCount);
         }
     }

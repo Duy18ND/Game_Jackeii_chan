@@ -66,6 +66,9 @@ namespace HacHo
         private AttackDef Light3 => _weaponLight != null ? _weaponLight : light3;
         private AttackDef Charged => _weaponHeavy != null ? _weaponHeavy : chargedAttack;
 
+        /// <summary>Speed of the attack phases (Nhịp hội raises it); 1 = normal.</summary>
+        public float AttackSpeedMultiplier { get; set; } = 1f;
+
         public bool IsAttacking => _phase != AttackPhase.Idle;
         public bool IsCharging => _phase == AttackPhase.Charging;
         public AttackPhase Phase => _phase;
@@ -314,7 +317,7 @@ namespace HacHo
 
             if (_phase == AttackPhase.Idle || _currentAttack == null) return;
 
-            _phaseTimer -= dt;
+            _phaseTimer -= dt * AttackSpeedMultiplier;
             if (_phaseTimer > 0f) return;
 
             switch (_phase)
