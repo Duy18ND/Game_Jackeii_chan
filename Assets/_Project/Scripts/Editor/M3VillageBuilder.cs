@@ -47,6 +47,9 @@ namespace HacHo.Editor
                 return;
             }
 
+            GameObject old = GameObject.Find("M3_Village");
+            if (old != null) Undo.DestroyObjectImmediate(old);
+
             var root = new GameObject("M3_Village");
             // TODO(thiết kế): test spots inside the grey-box strip; the integrator picks the real ones.
             VillageProgress progress = EnsureProgress(root.transform, player);

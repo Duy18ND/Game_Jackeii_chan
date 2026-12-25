@@ -54,10 +54,26 @@ namespace HacHo.Editor
             }
 
             GameObject old = GameObject.Find(RootName);
-            if (old != null) Object.DestroyImmediate(old);
-
             float centerX = SceneView.lastActiveSceneView != null ? Mathf.Round(SceneView.lastActiveSceneView.pivot.x) : 0f;
-            BuildInto(null, centerX, sprite, moveConfig, minionDef, cam, player, M2DataBuilder.EnsureAll().con);
+            Transform parent = null;
+            if (old != null)
+            {
+                // A rebuild stays where the arena was.
+                centerX = old.transform.position.x;
+                parent = old.transform.parent;
+                Object.DestroyImmediate(old);
+            }
+
+            BossArenaSection section = BuildInto(parent, centerX, sprite, moveConfig, minionDef, cam, player, M2DataBuilder.EnsureAll().con);
+
+            // The stage ends on this arena: without the new reference it would never finish.
+            var flow = FindInOpenScene<StageFlow>();
+            if (flow != null)
+            {
+                var serialized = new SerializedObject(flow);
+                serialized.FindProperty("lastFight").objectReferenceValue = section;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
             EditorSceneManager.MarkSceneDirty(player.gameObject.scene);
             Debug.Log($"[HacHo] Đã dựng đấu trường Gã Đầu Lĩnh ở x = {centerX} (giữa khung Scene). Cần nền phẳng 24 đơn vị.");
         }

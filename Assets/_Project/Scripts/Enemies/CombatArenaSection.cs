@@ -36,6 +36,18 @@ namespace HacHo
         /// <summary>Raised once when the last enemy is down. Save points and story hook in here.</summary>
         public event System.Action OnCleared;
 
+        /// <summary>A checkpoint past the middle of an arena is only saved once its fight is over.</summary>
+        public static bool IsBehindCheckpoint(float checkpointX, float arenaCenterX) => checkpointX > arenaCenterX;
+
+        /// <summary>
+        /// "Chơi tiếp": an arena behind the checkpoint counts as cleared. Without this every one of them would
+        /// start at once, because activation only asks whether Truong is past the trigger.
+        /// </summary>
+        public void SkipIfBehind(float checkpointX)
+        {
+            if (!_activated && IsBehindCheckpoint(checkpointX, cameraLockX)) _cleared = true;
+        }
+
         /// <summary>Name shown in the debug status line.</summary>
         public void SetLabel(string label) => sectionLabel = label;
 
