@@ -54,6 +54,9 @@ namespace HacHo
             try
             {
                 Directory.CreateDirectory(_root);
+                // A temp file with no target is the only copy of the last save (interrupted replace):
+                // promote it first, so this write does not truncate it.
+                if (!File.Exists(path) && File.Exists(temp)) File.Move(temp, path);
                 byte[] bytes = Utf8NoBom.GetBytes(content);
                 using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write))
                 {

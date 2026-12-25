@@ -10,6 +10,7 @@ namespace HacHo
 
         private readonly float _out, _hold, _in;
         private float _t;
+        private bool _swapAgain;
 
         public Phase Current { get; private set; } = Phase.Idle;
         public int PendingArea { get; private set; } = -1;
@@ -29,6 +30,8 @@ namespace HacHo
         public void Request(int area)
         {
             PendingArea = area;
+            // The swap already happened when the hold started: show the new area on the next tick.
+            if (Current == Phase.Holding) _swapAgain = true;
             if (Current == Phase.Idle || Current == Phase.FadingIn)
             {
                 // From a fade-in, go dark again from where it is (no jump in brightness).
@@ -50,12 +53,18 @@ namespace HacHo
                     {
                         Current = Phase.Holding;
                         _t = 0f;
+                        _swapAgain = false;
                         swap = PendingArea;
                     }
                     break;
                 case Phase.Holding:
                     _t += dt;
                     Darkness = 1f;
+                    if (_swapAgain)
+                    {
+                        _swapAgain = false;
+                        swap = PendingArea;
+                    }
                     if (_t >= _hold)
                     {
                         Current = Phase.FadingIn;
