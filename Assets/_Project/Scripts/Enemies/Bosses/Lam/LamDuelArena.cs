@@ -89,6 +89,8 @@ namespace HacHo
         private void Update()
         {
             if (_needsIdleSetup) SetUpIdle();
+            // Her HP is refilled after every hit, so the "wounded boss" music rule never applies to her.
+            if (IsActive && MusicPlayer.Active != null) MusicPlayer.Active.Request(this, MusicId.Boss);
             if (!_restartPending && !_clearReportPending) return;
 
             _timer -= Time.deltaTime;
@@ -175,6 +177,7 @@ namespace HacHo
             SetWeaponLocked(false);
             if (cameraController != null) cameraController.UnlockBounds();
             if (stanceBar != null) stanceBar.enabled = false;
+            if (MusicPlayer.Active != null) MusicPlayer.Active.Release(this);
             if (player != null) player.OnPlayerRespawned -= HandlePlayerRespawned;
         }
 

@@ -99,6 +99,8 @@ namespace HacHo
         {
             if (_needsIdleSetup) SetUpIdle();
             TickWater();
+            // Phase 1 never costs him HP, so the "wounded boss" music rule would leave it silent.
+            if (IsActive && MusicPlayer.Active != null) MusicPlayer.Active.Request(this, MusicId.Boss);
 
             if (_clearReportPending)
             {
@@ -197,6 +199,7 @@ namespace HacHo
             SetWalls(false);
             if (cameraController != null) cameraController.UnlockBounds();
             if (healthBar != null) healthBar.enabled = false;
+            if (MusicPlayer.Active != null) MusicPlayer.Active.Release(this);
             if (player != null) player.OnPlayerRespawned -= HandlePlayerRespawned;
         }
 

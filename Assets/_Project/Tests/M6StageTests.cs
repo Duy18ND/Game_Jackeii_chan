@@ -91,7 +91,8 @@ namespace HacHo.Tests
             Assert.Greater(raftHigh + JumpHeight, TideLayout.BeamTop + 0.3f);
             Assert.Less(raftLow + JumpHeight, TideLayout.BeamTop);
             Assert.Less(1.85f + JumpHeight, TideLayout.BeamTop, "not from a normal step either");
-            Assert.Greater(TideLayout.BeamLeft, TideLayout.RaftRight, "headroom above the raft");
+            // The rider may overhang the raft by his whole 1 unit width.
+            Assert.Greater(TideLayout.BeamLeft, TideLayout.RaftRight + 1f, "headroom above the raft");
             Assert.Greater(TideLayout.BeamRight, TideLayout.StoreWaterRight + 1f, "a dry way down");
 
             // The rider is lifted once per fixed step and must stay inside the motor's 0.02 skin.
