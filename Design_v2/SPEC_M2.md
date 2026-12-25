@@ -1,19 +1,19 @@
 # SPEC M2 · Trùm màn 1 và hai mini game
 
-> **Trạng thái: BẢN NHÁP, chờ người dùng duyệt. Chưa được code theo file này.**
+> **Trạng thái: Q1–Q6 đã được người dùng chốt theo đề xuất (25/12/2026). Chưa code: chờ điều kiện bắt đầu ở mục 6.**
 > Viết 25/12/2026 cho M2-04, M2-05, M2-06, M2-07. Luật gốc: `GDD_V2.md` mục 5, 6, 12, 13, 14.3 và `Design/docs/04_MAN_CHOI_VA_TRUM.md` mục 2.
 
 **Ký hiệu**
 - **[Chốt]** lấy từ concept. **[GDD]** đã có trong GDD v2 hoặc `Design/`, đã duyệt.
-- **[Mới]** spec này thêm để làm được, cần bạn duyệt. Mọi con số [Mới] nằm trong ScriptableObject, chưa chơi thử.
+- **[Mới]** spec này thêm để làm được. Mọi con số [Mới] nằm trong ScriptableObject, chưa chơi thử.
 
 Khung hình tính ở 60 khung/giây: khởi / ra đòn / hồi.
 
 ---
 
-## 0. Bạn cần trả lời (nhắn "chốt hết" nếu đồng ý với mọi đề xuất)
+## 0. Quyết định đã chốt (25/12/2026)
 
-| # | Câu hỏi | Đề xuất | Vì sao phải hỏi |
+| # | Câu hỏi | Đã chốt | Lý do |
 | --- | --- | --- | --- |
 | Q1 | Vật thắng trùm khi trùm còn nhiều máu thì sao? | Trùm ngã, mất 20 máu, **chưa thua**. Chỉ thua khi máu đã xuống ngưỡng (mục 1.2) | Theo code hiện tại, một keo vật thắng là địch thua ngay. Vậy trùm 160 máu có thể thua sau một lần bấm K |
 | Q2 | Tha Đội trưởng Bóng Gậy được mấy Tâm? | **+2**, như lính | Tài liệu chỉ ghi +2 cho lính, +5 cho trùm, không nói trùm phụ |
