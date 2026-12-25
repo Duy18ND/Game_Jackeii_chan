@@ -16,6 +16,7 @@ namespace HacHo.Editor
         public static void BuildAllScenes()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            M3StoryDataBuilder.EnsureAll();
             BuildM2TestScene(); // also the practice strip and every shared data asset
             BuildMan1Scene();
             M3UiBuilder.BuildMainMenuScene();
