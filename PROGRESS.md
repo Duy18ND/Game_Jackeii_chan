@@ -26,7 +26,8 @@
 ## Last Completed & Verification
 - ✅ **25/12 Kiểm chéo màn 2** (`a4c25dc`): sửa 3 lỗi: kẹt ngoài tường khóa khi rơi xuống nước cạnh thuyền trùm (`LeftWallX`) · không nhặt được trang 2 dưới sạp (`SapHang` nay chỉ là cảnh) · nhạc trùm không tắt sau khi tha. Biên dịch bản mô phỏng OK, 250 test qua, 37 test cần Unity thật. **Phải dựng lại scene.**
   - Chưa sửa, để ý khi chơi thử: thắng Thủy Xà chưa lưu tới lúc tổng kết màn · 2 khe nước sang bờ rộng 3,0 đv (nhảy tối đa khoảng 3,8) · đòn Thủy Xà có thể không có tiếng.
-- 🔄 **Kiểm chéo màn 3**: đang làm ở `work/xr3`, chưa gộp.
+- ✅ **25/12 Kiểm chéo hồi tưởng + màn 3** (`d15482a`): sửa 3 lỗi: mất thưởng cứu diêm dân khi thoát rồi Chơi tiếp · bè nâng Trường kẹt vào xà kho muối (`BeamLeft`) · trận Lam và pha 1 Lão Cà Kheo không có nhạc trùm.
+  - Khác thiết kế, chờ user: chưa có trận trong kho muối tối (docs/04 §5, 3e) · dân chài được cứu chưa đi theo giúp (3c) · bổ côn của Lão Cà Kheo chỉ hóa giải được (theo GDD v2 §13.3), docs/04 ghi đỡ được. Thiếu nhạc chèo buồn cho trận Lam.
 - ✅ **25/12 Đợt 6, nhánh `claude/fix-m2-review`** (Opus điều phối; Opus làm trùm, Sonnet làm phần còn lại; Gemini không gọi được từ cloud nên Sonnet làm thay). Kiểm: biên dịch bằng thư viện Unity cũ + stub, test logic qua; test cần engine thật bị bỏ qua.
   - Dùng chung: `IHitReactionModifier`, `IGrappleThrowOutcome`, `AttackPattern`, `EliteRules`, `IStageClearSource`, `ICheckpointSkip`, `StageFlow` (tranh mở đầu → chơi → tranh kết → tổng kết → làng nghỉ).
   - Trùm: `Enemies/Bosses/{GaDauLinh,ThuyXa,LaoCaKheo,Lam}/`. Trùm phụ dùng `EnemyDef.elite`.
