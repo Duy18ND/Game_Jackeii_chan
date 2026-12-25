@@ -6,6 +6,8 @@ namespace HacHo
         Neutral = 0,
         Down = 1,
         Forward = 2,
-        Back = 3
+        Back = 3,
+        /// <summary>Not a direction: I right after a dodged or parried High attack (Hổ Phục).</summary>
+        Counter = 4
     }
 }

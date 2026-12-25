@@ -27,6 +27,18 @@ namespace HacHo
             return Pay(_ledger.ClaimPots(broken, settings));
         }
 
+        public MiniGameReward ClaimBoatRace(bool won, BoatRaceSettings settings)
+        {
+            Sync();
+            return Pay(_ledger.ClaimBoatRace(won, settings));
+        }
+
+        public MiniGameReward ClaimStiltWalk(bool won, StiltWalkSettings settings)
+        {
+            Sync();
+            return Pay(_ledger.ClaimStiltWalk(won, settings));
+        }
+
         private MiniGameReward Pay(MiniGameReward reward)
         {
             if (reward.coins > 0)

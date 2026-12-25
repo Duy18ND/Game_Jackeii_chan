@@ -85,6 +85,22 @@ namespace HacHo
         [Min(0)] public int throwDamage = 20;
         [Min(0f)] public float knockdownSeconds = 1f;
         [Min(0.1f)] public float visualScale = 1f;
+
+        [Header("Wrestler sub-boss (bong_vat_luc_si)")]
+        [Tooltip("Grabs in a row before he has to breathe (archetype Vat only).")]
+        [Min(1)] public int grabsInRow = 1;
+        [Tooltip("Pause before the next grab of the same run.")]
+        [Min(0f)] public float nextGrabDelaySeconds = 0.3f;
+        [Tooltip("Above 0: only this many won grapples beat him; strikes leave him at 1 HP and throwFinishRatio is unused.")]
+        [Min(0)] public int throwsToWin;
+
+        public bool NeedsAnotherGrab(int grabsDone) => grabsDone > 0 && grabsDone < grabsInRow;
+
+        /// <summary>Whether the grapple being won now ends the fight.</summary>
+        public bool IsThrowFinishing(int throwsAlreadyWon, int currentHealth, int maxHealth) =>
+            throwsToWin > 0
+                ? throwsAlreadyWon + 1 >= throwsToWin
+                : EliteRules.CanFinishByThrow(currentHealth, maxHealth, throwFinishRatio);
     }
 
     /// <summary>

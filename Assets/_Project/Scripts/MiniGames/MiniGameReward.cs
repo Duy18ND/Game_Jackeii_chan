@@ -4,5 +4,6 @@ namespace HacHo
     {
         public int coins;
         public int potions;
+        public int qiPotions;
     }
 }
