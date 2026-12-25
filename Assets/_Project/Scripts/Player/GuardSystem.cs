@@ -35,11 +35,12 @@ namespace HacHo
         private float _currentStamina = 100f;
         private float _timeSinceNotGuarding;
         private float _guardBreakTimer;
+        private float _maxStaminaBonus;
 
         public bool IsGuarding => _guardInputHeld && !IsGuardBroken && (_motor == null || _motor.IsGrounded);
         public bool IsGuardBroken => _guardBreakTimer > 0f;
         public float CurrentStamina => _currentStamina;
-        public float MaxStamina => config != null ? config.maxGuardStamina : 100f;
+        public float MaxStamina => (config != null ? config.maxGuardStamina : 100f) + _maxStaminaBonus;
         public float StaminaNormalized => MaxStamina > 0f ? Mathf.Clamp01(_currentStamina / MaxStamina) : 0f;
         public float GuardBreakStunSeconds => config != null ? config.guardBreakStunSeconds : 1.0f;
         public float DamageReduction => config != null ? config.damageReduction : 0.8f;
@@ -100,6 +101,14 @@ namespace HacHo
 
             _rawGuardHeld = rawHeld;
             _guardInputHeld = held;
+        }
+
+        /// <summary>Extra Sức đỡ from a learned move (đứng tấn vững). A full bar stays full.</summary>
+        public void SetMaxStaminaBonus(float bonus)
+        {
+            bool wasFull = _currentStamina >= MaxStamina;
+            _maxStaminaBonus = Mathf.Max(0f, bonus);
+            _currentStamina = wasFull ? MaxStamina : Mathf.Min(_currentStamina, MaxStamina);
         }
 
         public void ResetGuard()

@@ -106,6 +106,22 @@ namespace HacHo
             continueAnotherRound = roundsCompleted < Mathf.Max(1, maxRounds);
         }
 
+        /// <summary>Screen direction of a Sắp Ngã prompt for a roll of 0..PromptCount-1. Up needs ngáng chân.</summary>
+        public static GrappleDirection PromptFromRoll(int roll)
+        {
+            switch (roll)
+            {
+                case 0: return GrappleDirection.Left;
+                case 1: return GrappleDirection.Right;
+                case 2: return GrappleDirection.Down;
+                default: return GrappleDirection.Up;
+            }
+        }
+
+        /// <summary>The extra direction is only for Truong's own throws.</summary>
+        public static int PromptCount(bool isPlayerInitiator, bool extraThrowDirection) =>
+            isPlayerInitiator && extraThrowDirection ? 4 : 3;
+
         public static string ToVietnameseLabel(this GrappleDirection dir)
         {
             switch (dir)

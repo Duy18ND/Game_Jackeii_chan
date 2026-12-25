@@ -60,6 +60,11 @@ namespace HacHo
         /// <summary>M2 weapon hook: set true when holding a weapon so K throws instead of grappling.</summary>
         public bool IsHoldingWeapon { get; set; }
 
+        /// <summary>Effects of the moves learned at the rest village (GDD v2 §7.3).</summary>
+        public GrappleMoveBonuses MoveBonuses { get; private set; }
+
+        public void SetMoveBonuses(GrappleMoveBonuses bonuses) => MoveBonuses = bonuses;
+
         public event Action<bool> OnGrappleStateChanged;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -214,6 +219,9 @@ namespace HacHo
             _advantage = isPlayerInitiator
                 ? GrappleCalculator.CalculateStartingAdvantage(enemyWasStaggered, baseAdv, stagBonus)
                 : Mathf.Clamp01(baseAdv - (config != null ? config.enemyGrabAdvantagePenalty : 0.1f));
+            ChuKep kep = ChuKep.Active;
+            float rhythm = kep != null ? kep.GrappleAdvantageMultiplier : 1f;
+            _advantage = Mathf.Clamp01(_advantage * rhythm + MoveBonuses.struggleAdvantageBonus);
 
             // Align facing and wrestling stance distance
             float dx = target.Transform.position.x - transform.position.x;
@@ -267,12 +275,15 @@ namespace HacHo
             _phase = GrapplePhase.SapNgaWindow;
             _roundsUsed++;
 
-            // Pick screen-space Left, Right, or Down (GDD v2 §6.3)
-            int pick = UnityEngine.Random.Range(0, 3);
-            _promptDirection = pick == 0 ? GrappleDirection.Left : (pick == 1 ? GrappleDirection.Right : GrappleDirection.Down);
+            // Pick screen-space Left, Right, or Down (GDD v2 §6.3); ngáng chân adds Up to Truong's throws.
+            int count = GrappleCalculator.PromptCount(_isPlayerInitiator, MoveBonuses.extraThrowDirection);
+            _promptDirection = GrappleCalculator.PromptFromRoll(UnityEngine.Random.Range(0, count));
 
             DifficultySettings diff = M0DebugState.CurrentDifficultySettings;
-            _sapNgaTotalDuration = GrappleCalculator.GetSapNgaWindowSeconds(diff);
+            float bonus = MoveBonuses.sapNgaBonusSeconds + (_isPlayerInitiator ? 0f : MoveBonuses.escapeBonusSeconds);
+            ChuKep kep = ChuKep.Active;
+            if (kep != null) bonus += kep.SapNgaBonusSeconds;
+            _sapNgaTotalDuration = GrappleCalculator.GetSapNgaWindowSeconds(diff, bonus);
             _phaseTimer = _sapNgaTotalDuration;
 
             // Require a fresh directional press (or already neutral) to prevent accidental instant fail from held walk key

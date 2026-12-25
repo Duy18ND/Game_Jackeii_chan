@@ -71,6 +71,9 @@ namespace HacHo
         /// <summary>Raised when this fighter is staggered (e.g. its attack was parried). Arg: seconds.</summary>
         public event Action<float> OnStaggered;
 
+        /// <summary>Optional: asked on a lethal hit with max HP; a positive result is the HP to survive with.</summary>
+        public Func<int, int> LethalHitSurvival { get; set; }
+
         public void SetParrySealEffect(ParrySealEffect effect)
         {
             _parrySealEffect = effect;
@@ -251,6 +254,7 @@ namespace HacHo
                 reduction);
 
             CurrentHealth = Mathf.Max(0, CurrentHealth - finalDamage);
+            TrySurviveLethalHit();
 
             // Apply knockback & hitstun
             HitReaction reaction = new HitReaction(hit.Attack.hitstunSeconds, 1f);
@@ -320,6 +324,7 @@ namespace HacHo
             if (IsDead) return;
             int applied = Mathf.Max(0, damage);
             CurrentHealth = Mathf.Max(0, CurrentHealth - applied);
+            TrySurviveLethalHit();
 
             if (_motor != null && Mathf.Abs(knockbackVelocityX) > 0.01f)
             {
@@ -373,6 +378,16 @@ namespace HacHo
             SetRenderersVisible(true);
             RestoreColors();
             OnHealthChanged?.Invoke(CurrentHealth, maxHealth);
+        }
+
+        private void TrySurviveLethalHit()
+        {
+            if (CurrentHealth > 0 || LethalHitSurvival == null) return;
+            int survive = LethalHitSurvival(maxHealth);
+            if (survive <= 0) return;
+
+            CurrentHealth = Mathf.Min(survive, maxHealth);
+            if (enablePostHitInvulnerability) _invulnTimer = postHitInvulnSeconds;
         }
 
         private void TriggerFlash(Color flashColor)

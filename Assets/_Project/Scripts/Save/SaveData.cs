@@ -28,7 +28,10 @@ namespace HacHo
         public DifficultyLevel difficulty = DifficultyLevel.Normal;
         public int coins;
         public int maxHealth = 100;
-        public int potionCount;
+        public int potionCount; // thuoc_hoi_mau
+        // Missing in older saves, which read as 0 / empty.
+        public int qiPotionCount;
+        public int reviveCount;
 
         // M2 mini games: rewards are one-time per slot. Missing in older saves, which read as defaults.
         public bool mudBallRewardClaimed;
@@ -37,6 +40,8 @@ namespace HacHo
         public string[] unlockedPageIds = Array.Empty<string>();
         public string[] unlockedMoveIds = Array.Empty<string>();
         public string[] unlockedGrappleIds = Array.Empty<string>();
+        /// <summary>Stages whose wrestling move has already been chosen at the rest village.</summary>
+        public string[] moveChoiceStageIds = Array.Empty<string>();
         public string[] completedQuestIds = Array.Empty<string>();
         // Quest items picked up, as "questId:itemId". Missing in older saves, which read as empty.
         public string[] collectedItemIds = Array.Empty<string>();
@@ -83,6 +88,10 @@ namespace HacHo
             unlockedGrappleIds ??= Array.Empty<string>();
             completedQuestIds ??= Array.Empty<string>();
             collectedItemIds ??= Array.Empty<string>();
+            moveChoiceStageIds ??= Array.Empty<string>();
+            potionCount = Math.Max(0, potionCount);
+            qiPotionCount = Math.Max(0, qiPotionCount);
+            reviveCount = Math.Max(0, reviveCount);
             bestPotCount = Math.Max(0, bestPotCount);
         }
     }
