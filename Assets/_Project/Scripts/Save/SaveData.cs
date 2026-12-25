@@ -30,6 +30,10 @@ namespace HacHo
         public int maxHealth = 100;
         public int potionCount;
 
+        // M2 mini games: rewards are one-time per slot. Missing in older saves, which read as defaults.
+        public bool mudBallRewardClaimed;
+        public int bestPotCount;
+
         public string[] unlockedPageIds = Array.Empty<string>();
         public string[] unlockedMoveIds = Array.Empty<string>();
         public string[] unlockedGrappleIds = Array.Empty<string>();
@@ -61,6 +65,7 @@ namespace HacHo
             unlockedMoveIds ??= Array.Empty<string>();
             unlockedGrappleIds ??= Array.Empty<string>();
             completedQuestIds ??= Array.Empty<string>();
+            bestPotCount = Math.Max(0, bestPotCount);
         }
     }
 }
