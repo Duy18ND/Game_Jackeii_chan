@@ -22,7 +22,8 @@ namespace HacHo.Editor
     /// The HD map art under Assets/_Project/Art/MapHD/ (full-size Flow originals, export_to_unity.py --hd; the look
     /// the game uses since 23/12/2026) follows the same kinds with PPU 56 (same world size as the pixel twin),
     /// Bilinear, high-quality compression, no mipmaps; its Ground/ strips are one Strip sprite each (no tiles).
-    /// Other folders under Art/ (Sprites/, UI/, Story/) are left alone.
+    /// Story paintings under Art/Story/ have their own small rule (see the Story art block).
+    /// Other folders under Art/ (Sprites/, UI/) are left alone.
     /// Bump <see cref="RulesVersion"/> when a rule changes so Unity reimports the map art.
     /// </summary>
     public class ArtImportPostprocessor : AssetPostprocessor
@@ -58,8 +59,53 @@ namespace HacHo.Editor
 
         public static string TileName(string baseName, int row, int column) => $"{baseName}_r{row}_c{column:00}";
 
+        // ---- Story art (M4-06): full-screen paintings, drawn by StoryPanelPlayer ----
+
+        public const string StoryRoot = "Assets/_Project/Art/Story/";
+
+        public static bool IsStoryArt(string path) =>
+            path.StartsWith(StoryRoot, StringComparison.Ordinal) &&
+            path.EndsWith(".png", StringComparison.OrdinalIgnoreCase);
+
+        public static bool StoryArtNeedsReimport(string path)
+        {
+            var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null) return false;
+            return importer.textureType != TextureImporterType.Sprite
+                   || importer.spriteImportMode != SpriteImportMode.Single
+                   || importer.filterMode != FilterMode.Bilinear
+                   || importer.textureCompression != TextureImporterCompression.CompressedHQ
+                   || importer.mipmapEnabled
+                   || HasPlatformOverride(importer);
+        }
+
+        private static void ApplyStoryRule(TextureImporter importer)
+        {
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            importer.mipmapEnabled = false;
+            importer.wrapMode = TextureWrapMode.Clamp;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.maxTextureSize = 2048;
+            ClearPlatformOverrides(importer);
+
+            var settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            settings.spriteGenerateFallbackPhysicsShape = false;
+            importer.SetTextureSettings(settings);
+        }
+
         private void OnPreprocessTexture()
         {
+            if (IsStoryArt(assetPath))
+            {
+                ApplyStoryRule((TextureImporter)assetImporter);
+                return;
+            }
+
             if (!IsMapArt(assetPath)) return;
 
             var importer = (TextureImporter)assetImporter;
