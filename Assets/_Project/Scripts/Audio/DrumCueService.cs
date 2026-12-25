@@ -107,6 +107,20 @@ namespace HacHo
             OnDrumCueTriggered?.Invoke(cue, anchor, duration);
         }
 
+        /// <summary>Hides a cue announced for <paramref name="anchor"/> whose attack was interrupted.</summary>
+        public void CancelCue(Transform anchor)
+        {
+            if (anchor == null) return;
+
+            DrumCueOverheadIcon icon = anchor.GetComponentInChildren<DrumCueOverheadIcon>(includeInactive: true);
+            if (icon != null) icon.Hide();
+
+            if (ActiveCueAnchor != anchor) return;
+            ActiveCue = DrumCueType.None;
+            ActiveCueRemainingSeconds = 0f;
+            ActiveCueAnchor = null;
+        }
+
         public void PlayParryClack()
         {
             AudioClip clip = (config != null && config.parryClackClip != null) ? config.parryClackClip : _procParryClack;
