@@ -67,6 +67,9 @@ namespace HacHo
         private readonly AttackPatternCursor _pattern = new AttackPatternCursor();
         private float _lostStanceTimer;
         private bool _breathPending;
+        private int _grabsDone;
+        private int _throwsWon;
+        private bool _dodgeNotified;
 
         // Sub-boss chains are timed against Truong's 36-frame invulnerability, so frame rounding must not add up:
         // the overshoot of one attack state is taken off the next. Normal enemies keep their old timing.
@@ -76,6 +79,7 @@ namespace HacHo
         private WeaponPickup2D _droppedWeapon;
 
         private bool IsElite => def != null && def.elite != null && def.elite.enabled;
+        private bool IsEliteWrestler => IsElite && def.archetype == EnemyArchetype.Vat;
         private bool HasPattern => IsElite && def.elite.pattern != null && def.elite.pattern.Length > 0;
         private Vector3 StandingScale => IsElite ? Vector3.one * def.elite.visualScale : Vector3.one;
 
@@ -109,7 +113,7 @@ namespace HacHo
         // IGrappleThrowOutcome (SPEC_M2 §1.2)
         public GrappleThrowOutcome ResolveThrowOutcome()
         {
-            bool finished = !IsElite || EliteRules.CanFinishByThrow(_health.CurrentHealth, _health.MaxHealth, def.elite.throwFinishRatio);
+            bool finished = !IsElite || def.elite.IsThrowFinishing(_throwsWon, _health.CurrentHealth, _health.MaxHealth);
             _throwOutcome = finished ? GrappleThrowOutcome.SpareEnemy : GrappleThrowOutcome.NotFinished;
             return _throwOutcome;
         }
@@ -186,6 +190,8 @@ namespace HacHo
             _throwOutcome = GrappleThrowOutcome.SpareEnemy;
             _pattern.Reset();
             _breathPending = false;
+            _grabsDone = 0;
+            _throwsWon = 0;
             // A respawned wave takes back what it dropped, so dying does not multiply weapons.
             if (_droppedWeapon != null) _droppedWeapon.Consume();
             _droppedWeapon = null;
@@ -246,6 +252,8 @@ namespace HacHo
 
         public void OnGrappleEntered(Transform grappler)
         {
+            // Truong grabbing him ends his run of grabs; only his own lunge keeps the count.
+            if (_state != EnemyBrainState.GrabLunge) _grabsDone = 0;
             ReleaseSlot();
             CancelActiveAttack();
             _state = EnemyBrainState.Grappled;
@@ -263,9 +271,11 @@ namespace HacHo
             ReleaseSlot();
             CancelActiveAttack();
             _lostStanceTimer = 0f;
+            _grabsDone = 0;
 
             if (_throwOutcome == GrappleThrowOutcome.NotFinished)
             {
+                _throwsWon++;
                 _throwOutcome = GrappleThrowOutcome.SpareEnemy;
                 EnterKnockedDown(throwDirection);
                 return;
@@ -302,6 +312,7 @@ namespace HacHo
             {
                 _motor.SetMovementLocked(false);
             }
+            if (IsEliteWrestler) EndGrabAttempt();
         }
 
         public void OnGrappleReleased(bool staggerEnemy, float staggerSeconds, int pushDirection)
@@ -318,6 +329,7 @@ namespace HacHo
             {
                 _health.ApplyStagger(staggerSeconds);
             }
+            if (IsEliteWrestler) EndGrabAttempt();
         }
 
         // --- IProtectedHitTarget (GDD v2 §12) ---
@@ -391,6 +403,9 @@ namespace HacHo
         private void HandleDamaged(HitInfo hit, int finalDamage, bool guarded, bool parryWindow)
         {
             if (_state == EnemyBrainState.Dead || _state == EnemyBrainState.SurrenderedKneeling) return;
+
+            // TODO(thiết kế): "phải vật thắng 2 keo": strikes cannot finish him (restored before OnDied is raised).
+            if (IsElite && def.elite.throwsToWin > 0 && _health.IsDead) _health.SetCurrentHealth(1);
 
             if (guarded && _state == EnemyBrainState.Guarding)
             {
@@ -554,6 +569,7 @@ namespace HacHo
                     break;
 
                 case EnemyBrainState.Active:
+                    ProbeCrouchDodge();
                     _stateTimer -= dt;
                     if (_stateTimer <= TimerEpsilon)
                     {
@@ -568,6 +584,13 @@ namespace HacHo
                         if (HasPattern)
                         {
                             FinishPatternStep();
+                        }
+                        else if (IsEliteWrestler)
+                        {
+                            // Recovery of a lunge that never latched on.
+                            ReleaseSlot();
+                            _state = EnemyBrainState.IdleOrMove;
+                            EndGrabAttempt();
                         }
                         else if (!_inSecondComboHit && def != null && def.archetype == EnemyArchetype.TayKhong && def.secondaryAttack != null)
                         {
@@ -673,6 +696,20 @@ namespace HacHo
         }
 
         // --- Sub-boss (SPEC_M2 §1 and §3) ---
+
+        /// <summary>After one grab of a wrestler sub-boss: grab again, or breathe once the run is over.</summary>
+        private void EndGrabAttempt()
+        {
+            if (_grabsDone <= 0) return;
+            if (def.elite.NeedsAnotherGrab(_grabsDone))
+            {
+                _cooldownTimer = def.elite.nextGrabDelaySeconds;
+                return;
+            }
+            _grabsDone = 0;
+            _cooldownTimer = def.attackCooldownSeconds;
+            _breathPending = true;
+        }
 
         private void StartPatternStep()
         {
@@ -806,6 +843,22 @@ namespace HacHo
             {
                 hitbox.Activate(_currentAttack, gameObject, _motor.FacingDirection, isFromEnemy: true);
             }
+
+            _dodgeNotified = false;
+            ProbeCrouchDodge();
+        }
+
+        private void ProbeCrouchDodge()
+        {
+            if (_dodgeNotified || playerTarget == null || _currentAttack == null || _currentAttack.height != AttackHeight.Cao) return;
+            if (def != null && def.archetype == EnemyArchetype.NemBun) return;
+            if (!playerTarget.TryGetComponent(out FighterMotor targetMotor) || !targetMotor.IsCrouching || targetMotor.Config == null) return;
+            if (!playerTarget.TryGetComponent(out HealthComponent targetHealth) || targetHealth.IsDead || targetHealth.IsInvulnerable) return;
+            if (!CrouchDodgeRules.WouldHitStanding(transform.position, _motor.FacingDirection, _currentAttack.hitboxOffset,
+                    _currentAttack.hitboxSize, playerTarget.position, targetMotor.Config.standingWidth, targetMotor.Config.standingHeight)) return;
+
+            _dodgeNotified = true;
+            targetHealth.NotifyCrouchDodge(new HitInfo(_currentAttack, gameObject, _motor.FacingDirection, true));
         }
 
         private void EnterRecoveryPhase()
@@ -818,6 +871,7 @@ namespace HacHo
         private void StartGrabWarning()
         {
             _state = EnemyBrainState.GrabWarning;
+            if (IsEliteWrestler) _grabsDone++;
             DifficultySettings diff = M0DebugState.CurrentDifficultySettings;
             _stateTimer = GrappleCalculator.GetEnemyGrabWarningSeconds(diff);
 

@@ -22,5 +22,7 @@ namespace HacHo
         public AttackDef attack;
         [Tooltip("Forward burst speed when the move starts (0 = none).")]
         [Min(0f)] public float lungeSpeed;
+        [Tooltip("Counter moves only: how long after the dodge or parry I still counts (60 fps frames).")]
+        [Min(1)] public int counterWindowFrames = 20;
     }
 }

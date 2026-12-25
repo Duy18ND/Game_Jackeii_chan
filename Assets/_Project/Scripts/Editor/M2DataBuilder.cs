@@ -25,6 +25,9 @@ namespace HacHo.Editor
             public WeaponDef dao;
             public SpecialMoveDef hoXuatSon;
             public SpecialMoveDef hoKhieu;
+            public SpecialMoveDef hoViTao;
+            public SpecialMoveDef hoTrao;
+            public SpecialMoveDef hoPhuc;
         }
 
         internal static Content EnsureAll()
@@ -67,6 +70,21 @@ namespace HacHo.Editor
 
             content.hoXuatSon = EnsureMove("ho_xuat_son", "Hổ Xuất Sơn", "trang_1", SpecialMoveInput.Neutral, xuatSon, 7f);
             content.hoKhieu = EnsureMove("ho_khieu", "Hổ Khiếu", "trang_4", SpecialMoveInput.Back, khieu, 0f);
+
+            // GDD v2 §7.2: names, inputs, cost; Vĩ Tảo sweeps low, Trảo breaks guard. Numbers: Đề xuất.
+            AttackDef viTao = M0SceneBuilder.EnsureAttack("Attack_ho_vi_tao", "ho_vi_tao", "Hổ Vĩ Tảo", AttackHeight.Thap,
+                12, 10, 5, 20, 6f, 0.65f, true, false, true, 6, 0.12f,
+                new Vector2(2.2f, 0.7f), new Vector2(1.2f, 0.45f), AttackDeliveryKind.AreaOfEffect, MovesDir, overwrite: false);
+            AttackDef trao = M0SceneBuilder.EnsureAttack("Attack_ho_trao", "ho_trao", "Hổ Trảo", AttackHeight.Giua,
+                14, 12, 4, 18, 4f, 0.5f, true, true, false, 8, 0.12f,
+                new Vector2(1.3f, 1.0f), new Vector2(1.1f, 1.8f), directory: MovesDir, overwrite: false);
+            AttackDef phuc = M0SceneBuilder.EnsureAttack("Attack_ho_phuc", "ho_phuc", "Hổ Phục", AttackHeight.Giua,
+                16, 4, 5, 16, 8f, 0.6f, true, true, false, 8, 0.14f,
+                new Vector2(1.6f, 1.4f), new Vector2(1.1f, 1.5f), directory: MovesDir, overwrite: false);
+
+            content.hoViTao = EnsureMove("ho_vi_tao", "Hổ Vĩ Tảo", "trang_2", SpecialMoveInput.Down, viTao, 0f);
+            content.hoTrao = EnsureMove("ho_trao", "Hổ Trảo", "trang_3", SpecialMoveInput.Forward, trao, 3f);
+            content.hoPhuc = EnsureMove("ho_phuc", "Hổ Phục", "trang_5", SpecialMoveInput.Counter, phuc, 0f, costSegments: 0);
             return content;
         }
 
@@ -84,8 +102,12 @@ namespace HacHo.Editor
 
             var runner = truong.AddComponent<SpecialMoveRunner>();
             // TODO(thiết kế): both pages are granted in the grey-box scene until page pickups exist.
-            runner.Configure(new[] { content.hoXuatSon, content.hoKhieu }, new[] { "trang_1", "trang_4" });
+            runner.Configure(Moves(content), new[] { "trang_1", "trang_4" });
         }
+
+        /// <summary>All moves of the first release; each stays dead until its page is held.</summary>
+        internal static SpecialMoveDef[] Moves(in Content content) =>
+            new[] { content.hoXuatSon, content.hoViTao, content.hoTrao, content.hoKhieu, content.hoPhuc };
 
         internal static void BuildPickups(Sprite sprite, Content content)
         {
@@ -172,7 +194,8 @@ namespace HacHo.Editor
             string pageId,
             SpecialMoveInput input,
             AttackDef attack,
-            float lungeSpeed)
+            float lungeSpeed,
+            int costSegments = 1)
         {
             Directory.CreateDirectory(MovesDir);
             string path = $"{MovesDir}/Move_{id}.asset";
@@ -183,7 +206,7 @@ namespace HacHo.Editor
 
             asset.moveId = id;
             asset.displayName = displayName;
-            asset.costSegments = 1;
+            asset.costSegments = costSegments;
             asset.requiresUnlock = true;
             asset.unlockPageId = pageId;
             asset.input = input;

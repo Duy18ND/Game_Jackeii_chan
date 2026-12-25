@@ -16,6 +16,12 @@ namespace HacHo
             return canPay ? SpecialMoveCheck.Ready : SpecialMoveCheck.NotEnoughEnergy;
         }
 
+        /// <summary>Hổ Phục (GDD v2 §7.2): only a High attack opens the counter.</summary>
+        public static bool OpensCounter(AttackHeight height) => height == AttackHeight.Cao;
+
+        public static bool IsCounterOpen(float secondsSinceOpened, int windowFrames) =>
+            secondsSinceOpened >= 0f && secondsSinceOpened <= windowFrames / 60f + 0.0001f;
+
         /// <summary>
         /// Whether a direction without its own move still performs plain I. S + I is its own move (Hổ Vĩ Tảo,
         /// GDD v2 §7.2): until it exists it does nothing instead of spending energy on another move.

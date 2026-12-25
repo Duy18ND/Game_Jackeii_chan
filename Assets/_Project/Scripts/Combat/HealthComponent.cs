@@ -68,6 +68,8 @@ namespace HacHo
         public event Action<HitInfo, int, bool, bool> OnDamaged;
         public event Action<HitInfo> OnParried;
         public event Action OnDied;
+        /// <summary>Raised when a High attack misses this fighter because it was crouching.</summary>
+        public event Action<HitInfo> OnCrouchDodged;
         /// <summary>Raised when this fighter is staggered (e.g. its attack was parried). Arg: seconds.</summary>
         public event Action<float> OnStaggered;
 
@@ -151,6 +153,9 @@ namespace HacHo
             return true;
         }
 
+        /// <summary>For attackers whose High hitbox passes over the crouched hurtbox without touching it.</summary>
+        public void NotifyCrouchDodge(in HitInfo hit) => OnCrouchDodged?.Invoke(hit);
+
         /// <summary>Sets max HP (boss data). refill: also set current HP to the new max.</summary>
         public void SetMaxHealth(int maxHp, bool refill = true)
         {
@@ -171,6 +176,7 @@ namespace HacHo
             if (_motor != null && _motor.IsCrouching && CombatCalculator.CanCrouchDodge(hit.Attack.height))
             {
                 M0DebugState.PushFrameLog($"[Né] Ngồi né thành công đòn {hit.Attack.displayName} (Cao)!");
+                NotifyCrouchDodge(hit);
                 return;
             }
 

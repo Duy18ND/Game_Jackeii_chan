@@ -9,9 +9,34 @@ namespace HacHo
     public sealed class MiniGameRewardLedger
     {
         private int _pendingPotions;
+        private int _pendingQiPotions;
 
         public bool MudBallClaimed { get; private set; }
         public int BestPotCount { get; private set; }
+        public bool BoatRaceClaimed { get; private set; }
+        public bool StiltWalkClaimed { get; private set; }
+
+        public MiniGameReward ClaimBoatRace(bool won, BoatRaceSettings settings)
+        {
+            var reward = new MiniGameReward();
+            if (!won || BoatRaceClaimed) return reward;
+
+            BoatRaceClaimed = true;
+            reward.coins = settings.rewardCoins;
+            reward.qiPotions = settings.rewardQiPotions;
+            _pendingQiPotions += reward.qiPotions;
+            return reward;
+        }
+
+        public MiniGameReward ClaimStiltWalk(bool won, StiltWalkSettings settings)
+        {
+            var reward = new MiniGameReward();
+            if (!won || StiltWalkClaimed) return reward;
+
+            StiltWalkClaimed = true;
+            reward.coins = settings.rewardCoins;
+            return reward;
+        }
 
         public MiniGameReward ClaimMudBall(MudBallResult result, MudBallSettings settings)
         {
@@ -42,6 +67,8 @@ namespace HacHo
             if (data == null) return;
             MudBallClaimed |= data.mudBallRewardClaimed;
             BestPotCount = Math.Max(BestPotCount, data.bestPotCount);
+            BoatRaceClaimed |= data.boatRaceRewardClaimed;
+            StiltWalkClaimed |= data.stiltWalkRewardClaimed;
         }
 
         public void CaptureInto(SaveData data)
@@ -52,6 +79,10 @@ namespace HacHo
             data.bestPotCount = BestPotCount;
             data.potionCount += _pendingPotions;
             _pendingPotions = 0;
+            data.boatRaceRewardClaimed = BoatRaceClaimed;
+            data.stiltWalkRewardClaimed = StiltWalkClaimed;
+            data.qiPotionCount += _pendingQiPotions;
+            _pendingQiPotions = 0;
         }
 
         /// <summary>Forgets everything and takes the state of another save.</summary>
@@ -60,6 +91,9 @@ namespace HacHo
             MudBallClaimed = false;
             BestPotCount = 0;
             _pendingPotions = 0;
+            _pendingQiPotions = 0;
+            BoatRaceClaimed = false;
+            StiltWalkClaimed = false;
             Merge(data);
         }
     }
