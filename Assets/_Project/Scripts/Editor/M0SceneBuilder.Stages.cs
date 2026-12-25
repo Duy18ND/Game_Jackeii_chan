@@ -98,6 +98,24 @@ namespace HacHo.Editor
             return flow;
         }
 
+        /// <summary>Last step before saving: sound on everything that can be hit, music for the fights.</summary>
+        private static void AddPresentation(StageCore core, params MonoBehaviour[] bossArenas)
+        {
+            M4AudioBuilder.BuildInto(null);
+            foreach (GameObject root in core.scene.GetRootGameObjects())
+            {
+                foreach (HealthComponent health in root.GetComponentsInChildren<HealthComponent>(true)) M4AudioBuilder.AttachTo(health.gameObject);
+            }
+
+            foreach (MonoBehaviour arena in bossArenas)
+            {
+                foreach (HealthComponent health in arena.GetComponentsInChildren<HealthComponent>(true))
+                {
+                    if (health.GetComponent<EnemyBrain>() == null) M4AudioBuilder.AttachBossMusic(health.gameObject); // not the minions
+                }
+            }
+        }
+
         private static StorySequenceDef LoadSequence(string id)
         {
             if (string.IsNullOrEmpty(id)) return null;

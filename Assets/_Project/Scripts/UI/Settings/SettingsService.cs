@@ -39,6 +39,8 @@ namespace HacHo
         public static void ApplyAudio()
         {
             AudioListener.volume = Current.masterVolume;
+            AudioVolumes.Music = Current.musicVolume; // the master volume is on the listener
+            AudioVolumes.Sfx = Current.sfxVolume;
 
             // The drum service is the only sound effect source so far.
             DrumCueService drums = DrumCueService.Active;

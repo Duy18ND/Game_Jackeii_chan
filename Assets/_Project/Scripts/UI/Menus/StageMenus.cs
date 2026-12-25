@@ -61,6 +61,12 @@ namespace HacHo
 
         private void OnEnable() => SubscribeDrums();
 
+        private static void MenuSound(SfxId id)
+        {
+            SfxPlayer sfx = SfxPlayer.Active;
+            if (sfx != null) sfx.Play(id);
+        }
+
         private void OnDisable()
         {
             _settings?.Cancel();
@@ -116,12 +122,20 @@ namespace HacHo
                 _clicked = -1;
                 _menu.Submit();
             }
-            else if (confirm) _menu.Submit();
+            else if (confirm)
+            {
+                MenuSound(SfxId.UiConfirm);
+                _menu.Submit();
+            }
             else if (back)
             {
                 if (!_menu.Pop() && !_summary) Resume();
             }
-            else if (vertical != 0) _menu.Step(vertical);
+            else if (vertical != 0)
+            {
+                MenuSound(SfxId.UiMove);
+                _menu.Step(vertical);
+            }
             else if (horizontal != 0) _menu.Adjust(horizontal);
         }
 

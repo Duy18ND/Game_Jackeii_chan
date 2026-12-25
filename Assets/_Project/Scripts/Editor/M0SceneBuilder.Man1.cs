@@ -85,6 +85,7 @@ namespace HacHo.Editor
                 dyke + 92f
             });
 
+            AddPresentation(core, boss);
             EditorSceneManager.MarkSceneDirty(core.scene);
             EditorSceneManager.SaveScene(core.scene, Man1ScenePath);
             AssetDatabase.SaveAssets();

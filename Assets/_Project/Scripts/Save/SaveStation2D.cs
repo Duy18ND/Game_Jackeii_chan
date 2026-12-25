@@ -33,7 +33,11 @@ namespace HacHo
 
         private void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.CompareTag("Player")) SaveNow();
+            if (!other.CompareTag("Player")) return;
+
+            var player = other.GetComponentInParent<PlayerController>();
+            if (player != null) player.SetRespawnCheckpoint(new Vector2(transform.position.x, player.transform.position.y));
+            SaveNow();
         }
     }
 }

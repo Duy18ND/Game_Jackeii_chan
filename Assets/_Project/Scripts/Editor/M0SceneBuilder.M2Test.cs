@@ -38,8 +38,9 @@ namespace HacHo.Editor
             Transform content = new GameObject("M2_Content").transform;
             M2MiniGameBuilder.BuildInto(content, MudBallX, 0f, PotStrikeX - MudBallX);
             M2CaptainBuilder.BuildInto(content, CaptainX, sprite, moveConfig, camController, player, m2.gayTre);
-            M2BossBuilder.BuildInto(content, BossX, sprite, moveConfig, minionDef, camController, player, m2.con);
+            BossArenaSection boss = M2BossBuilder.BuildInto(content, BossX, sprite, moveConfig, minionDef, camController, player, m2.con);
 
+            AddPresentation(core, boss);
             EditorSceneManager.MarkSceneDirty(core.scene);
             EditorSceneManager.SaveScene(core.scene, M2TestScenePath);
             AssetDatabase.SaveAssets();

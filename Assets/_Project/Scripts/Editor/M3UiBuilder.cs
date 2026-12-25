@@ -41,6 +41,8 @@ namespace HacHo.Editor
             new GameObject("SaveService").AddComponent<SaveService>();
             new GameObject("MainMenu").AddComponent<MainMenuController>().Configure(LoadActions(), table);
 
+            M4AudioBuilder.BuildInto(null);
+
             EditorSceneManager.SaveScene(scene, MainMenuPath);
         }
 
