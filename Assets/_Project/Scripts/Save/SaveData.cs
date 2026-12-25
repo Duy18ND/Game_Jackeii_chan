@@ -39,6 +39,10 @@ namespace HacHo
         public string[] unlockedGrappleIds = Array.Empty<string>();
         public string[] completedQuestIds = Array.Empty<string>();
 
+        // M3 notebook. Missing in older saves, which read as empty.
+        public string[] metCharacterIds = Array.Empty<string>();
+        public string[] heardStoryIds = Array.Empty<string>();
+
         public double playTimeSeconds;
         public long savedAtUtcTicks;
 
@@ -65,6 +69,8 @@ namespace HacHo
             unlockedMoveIds ??= Array.Empty<string>();
             unlockedGrappleIds ??= Array.Empty<string>();
             completedQuestIds ??= Array.Empty<string>();
+            metCharacterIds ??= Array.Empty<string>();
+            heardStoryIds ??= Array.Empty<string>();
             bestPotCount = Math.Max(0, bestPotCount);
         }
     }

@@ -26,6 +26,9 @@ namespace HacHo
         public SaveData Session { get; private set; }
         public int ActiveSlot { get; private set; } = NoSlot;
 
+        /// <summary>Set while a pause or summary screen is up, so it does not count as play time.</summary>
+        public bool PlayTimeStopped { get; set; }
+
         /// <summary>Raised just before writing, so owners can copy their state into the data.</summary>
         public event Action<SaveData> OnCapture;
 
@@ -67,8 +70,7 @@ namespace HacHo
 
         private void Update()
         {
-            // TODO(thiết kế): pause menu time currently counts as play time.
-            if (Session != null) Session.playTimeSeconds += Time.unscaledDeltaTime;
+            if (Session != null && !PlayTimeStopped) Session.playTimeSeconds += Time.unscaledDeltaTime;
         }
 
         /// <summary>Starts a fresh session on a slot. Nothing is written until the first save.</summary>
@@ -78,6 +80,14 @@ namespace HacHo
             ActiveSlot = slot;
             Session = new SaveData { difficulty = M0DebugState.CurrentDifficulty };
             return true;
+        }
+
+        /// <summary>Leaves the running session (back to the main menu) without writing it.</summary>
+        public void EndSession()
+        {
+            Session = null;
+            ActiveSlot = NoSlot;
+            PlayTimeStopped = false;
         }
 
         /// <summary>
