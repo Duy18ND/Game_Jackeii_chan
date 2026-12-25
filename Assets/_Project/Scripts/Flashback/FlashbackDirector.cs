@@ -7,7 +7,7 @@ namespace HacHo
     /// Runs the flashback (docs/04 §4): HT-a panels, free play until page, trial and mock fight are done, then the
     /// HT-d panels where the grandfather finds her. OnFlashbackFinished is the hook for the scene change.
     /// </summary>
-    public class FlashbackDirector : MonoBehaviour
+    public class FlashbackDirector : MonoBehaviour, IStageClearSource
     {
         [SerializeField] private FlashbackConfig config;
         [SerializeField] private PlayerController player;
@@ -26,6 +26,19 @@ namespace HacHo
 
         /// <summary>Raised once, in the frame Lam's controls come back after the last panel.</summary>
         public event Action OnFlashbackFinished;
+
+        event Action IStageClearSource.OnCleared
+        {
+            add => OnFlashbackFinished += value;
+            remove => OnFlashbackFinished -= value;
+        }
+
+        /// <summary>Replaces the placeholder panels; an empty argument keeps the current one.</summary>
+        public void SetSequences(StorySequenceDef refused, StorySequenceDef caught)
+        {
+            if (refused != null) refusedSequence = refused;
+            if (caught != null) caughtSequence = caught;
+        }
 
         public void Configure(FlashbackConfig flashbackConfig, PlayerController lam, StoryPanelPlayer panels,
             StorySequenceDef refused, StorySequenceDef caught, FlashbackActivity[] parts)

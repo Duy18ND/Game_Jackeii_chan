@@ -10,6 +10,7 @@ namespace HacHo
     /// </summary>
     public class M0HudAndDebugUI : MonoBehaviour
     {
+        [SerializeField] private string playerLabel = "TRƯỜNG";
         [SerializeField] private HealthComponent playerHealth;
         [SerializeField] private GuardSystem playerGuard;
         [SerializeField] private InnerEnergy playerInnerEnergy;
@@ -27,6 +28,8 @@ namespace HacHo
         private GUIStyle _buttonStyle;
         private GUIStyle _bannerStyle;
         private Font _vietnameseFont;
+
+        public void SetPlayerLabel(string label) => playerLabel = label;
 
         public void Configure(
             HealthComponent health,
@@ -164,7 +167,7 @@ namespace HacHo
             int maxHp = playerHealth != null ? playerHealth.MaxHealth : 100;
             float hpRatio = maxHp > 0 ? Mathf.Clamp01((float)hp / maxHp) : 0f;
 
-            GUI.Label(new Rect(24f, 20f, 220f, 22f), $"TRƯỜNG — Máu: {hp}/{maxHp}", _labelStyle);
+            GUI.Label(new Rect(24f, 20f, 220f, 22f), $"{playerLabel} — Máu: {hp}/{maxHp}", _labelStyle);
             GUI.Label(new Rect(255f, 20f, 115f, 22f), $"Độ khó: {M0DebugState.CurrentDifficulty.ToVietnameseName()}", _smallStyle);
 
             // HP bar

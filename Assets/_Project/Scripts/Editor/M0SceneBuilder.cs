@@ -17,7 +17,7 @@ namespace HacHo.Editor
     public static partial class M0SceneBuilder
     {
         private const string VersionPrefKey = "HacHo_M0_AutoBuildVersion";
-        private const string CurrentBuildVersion = "M3_man1_v1"; // practice strip moved to M0_SanTap, full stage 1 in Man1_HaDe, rest village, main menu
+        private const string CurrentBuildVersion = "M6_ban_dau_v1"; // all stages of the first release, rest village, main menu; practice strip in M0_SanTap
 
         private const string ScenePath = "Assets/_Project/Scenes/M0_SanTap.unity";
         private const string WhiteSpritePath = "Assets/_Project/Art/Sprites/pixel_white.png";

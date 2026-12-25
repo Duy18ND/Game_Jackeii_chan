@@ -20,6 +20,8 @@ namespace HacHo.Editor
             BuildM2TestScene(); // also the practice strip and every shared data asset
             BuildMan1Scene();
             BuildMan2Scene();
+            BuildFlashbackStage();
+            BuildMan3Scene();
             M3UiBuilder.BuildMainMenuScene();
             M3UiBuilder.AddScenesToBuildSettings();
             M3RestBuilder.BuildRestScene(); // last: it adds the stage scenes that exist to the build settings

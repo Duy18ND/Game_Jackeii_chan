@@ -8,7 +8,7 @@ namespace HacHo
     /// phase again. Truong thrown: the whole duel again. Lam thrown: OnCleared, the end of the first release.
     /// </summary>
     [RequireComponent(typeof(BoxCollider2D))]
-    public class LamDuelArena : MonoBehaviour
+    public class LamDuelArena : MonoBehaviour, IStageClearSource, ITidePauser
     {
         [SerializeField] private string sectionLabel = "Đấu với Lam";
 
@@ -32,6 +32,7 @@ namespace HacHo
         private bool _needsIdleSetup;
 
         public bool IsActive { get; private set; }
+        public bool PausesTide => IsActive;
         public bool IsCleared { get; private set; }
 
         /// <summary>
