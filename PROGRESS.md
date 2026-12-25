@@ -27,7 +27,7 @@
 - ✅ **25/12 Kiểm chéo màn 2** (`a4c25dc`): sửa 3 lỗi: kẹt ngoài tường khóa khi rơi xuống nước cạnh thuyền trùm (`LeftWallX`) · không nhặt được trang 2 dưới sạp (`SapHang` nay chỉ là cảnh) · nhạc trùm không tắt sau khi tha. Biên dịch bản mô phỏng OK, 250 test qua, 37 test cần Unity thật. **Phải dựng lại scene.**
   - Chưa sửa, để ý khi chơi thử: thắng Thủy Xà chưa lưu tới lúc tổng kết màn · 2 khe nước sang bờ rộng 3,0 đv (nhảy tối đa khoảng 3,8) · đòn Thủy Xà có thể không có tiếng.
 - ✅ **25/12 Kiểm chéo hồi tưởng + màn 3** (`d15482a`): sửa 3 lỗi: mất thưởng cứu diêm dân khi thoát rồi Chơi tiếp · bè nâng Trường kẹt vào xà kho muối (`BeamLeft`) · trận Lam và pha 1 Lão Cà Kheo không có nhạc trùm.
-  - Khác thiết kế, chờ user: chưa có trận trong kho muối tối (docs/04 §5, 3e) · dân chài được cứu chưa đi theo giúp (3c) · bổ côn của Lão Cà Kheo chỉ hóa giải được (theo GDD v2 §13.3), docs/04 ghi đỡ được. Thiếu nhạc chèo buồn cho trận Lam.
+  - 3 chỗ khác thiết kế: user đã chốt, xem Blockers / Decisions. Còn thiếu nhạc chèo chậm, buồn cho trận Lam (đang dùng nhạc trùm chung).
 - ✅ **25/12 Đợt 6, nhánh `claude/fix-m2-review`** (Opus điều phối; Opus làm trùm, Sonnet làm phần còn lại; Gemini không gọi được từ cloud nên Sonnet làm thay). Kiểm: biên dịch bằng thư viện Unity cũ + stub, test logic qua; test cần engine thật bị bỏ qua.
   - Dùng chung: `IHitReactionModifier`, `IGrappleThrowOutcome`, `AttackPattern`, `EliteRules`, `IStageClearSource`, `ICheckpointSkip`, `StageFlow` (tranh mở đầu → chơi → tranh kết → tổng kết → làng nghỉ).
   - Trùm: `Enemies/Bosses/{GaDauLinh,ThuyXa,LaoCaKheo,Lam}/`. Trùm phụ dùng `EnemyDef.elite`.
@@ -66,4 +66,5 @@
 - ❓ **Phím uống thuốc** 1/2 (LB/LT) là đề xuất. **Thủy Xà pha 1** chỉ thắng bằng hóa giải hoặc ném binh khí: có thêm cách khác không?
 - ❓ Luật +30% lợi thế vật đang tính cho mọi kiểu choáng (GDD: "choáng/mất thế"): cần user xác nhận.
 - ❓ Bậc nhảy chưa có hình HD (cần ảnh phản tre/ván từ Flow). `productName` vẫn là `_tmp_unity_project` (ProjectSettings, chờ user).
+- ✅ **Màn 3, user chốt 25/12:** (1) bỏ trận trong kho muối tối (docs/04 §5, 3e) ở bản đầu · (2) dân chài được cứu đi theo giúp (3c): để sau bản đầu · (3) bổ côn của Lão Cà Kheo chỉ hóa giải được, theo GDD v2 §13.3 (không theo docs/04); xem lại độ khó sau khi chơi thử.
 - ✅ Đã chốt: đồ họa HD (D14) · nền tảng PC/WebGL/PS5/Switch (D13) · 60 fps (`FrameRateBootstrap`) · map liền mạch, mỗi màn 1 scene · gió thổi trái → phải.
