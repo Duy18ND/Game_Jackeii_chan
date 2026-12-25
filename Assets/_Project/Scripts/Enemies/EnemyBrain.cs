@@ -227,6 +227,21 @@ namespace HacHo
             ReleaseSlot();
         }
 
+        /// <summary>
+        /// The boss this enemy served has lost: run away with no Tâm change and no weapon drop (SPEC_M2 §1.4).
+        /// The caller ends a running grapple first.
+        /// </summary>
+        public void FleeFromBattle(int direction)
+        {
+            if (!isActiveAndEnabled || _state == EnemyBrainState.Dead || _state == EnemyBrainState.Fleeing) return;
+
+            _defeatReported = true;
+            _fleeDirection = direction >= 0 ? 1 : -1;
+            ReleaseSlot();
+            CancelActiveAttack();
+            EnterFleeState();
+        }
+
         // --- IGrappleTarget ---
 
         public void OnGrappleEntered(Transform grappler)
@@ -468,6 +483,7 @@ namespace HacHo
                         TamService.Active.RecordLeaveSurrendered();
                     }
                     EnterFleeState();
+                    M0DebugState.PushFrameLog($"[{GetDisplayName()}] Đứng dậy bỏ chạy (+1 Tâm)!");
                 }
                 return;
             }
@@ -892,7 +908,6 @@ namespace HacHo
                 visualRoot.localScale = StandingScale;
                 visualRoot.localRotation = Quaternion.identity;
             }
-            M0DebugState.PushFrameLog($"[{GetDisplayName()}] Đứng dậy bỏ chạy (+1 Tâm)!");
         }
 
         private void CancelActiveAttack()
