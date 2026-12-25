@@ -1,6 +1,6 @@
 # PROGRESS — Hậu Duệ Hắc Hổ
 - **Mode / Stack:** `UNITY` · `Unity 6000.6.3f1 (URP 2D 17.6.0), Input System 1.20.0, Test Framework 1.8.0, C# (namespace HacHo), Legacy 2D Physics, camera 24x13,5 đv KHÔNG Pixel Perfect, ảnh map HD PPU 56` · **Nền tảng:** PC, WebGL (itch.io), PS5, Switch OLED (port M8, ngân sách theo Switch)
-- **Updated:** `2026-12-25` · **Nhánh:** `claude/fix-m2-review` (chưa gộp vào `main`)
+- **Updated:** `2026-12-25` · **Nhánh:** `claude/nifty-ride-qlqeja` (nối tiếp `claude/fix-m2-review`, chưa gộp vào `main`)
 - **Last Agent:** `Claude Code trên cloud` *(Đợt 6: toàn bộ code bản đầu, chưa chạy trong Unity)*
 - **Handoff Mode:** `parallel` · **Next Agent:** `User (Unity Editor, W8)`, sau đó Claude Code sửa theo Console, Test Runner và góp ý chơi thử.
 - **Lịch sử đầy đủ** (lý do sửa, file backup, số liệu cũ, Đợt 1–3): `PROGRESS_ARCHIVE.md`. Chỉ mở khi cần tra, không đọc mặc định.
@@ -24,6 +24,9 @@
 - [ ] Còn lại: user chạy W8; hình nhân vật (M4-02/03), hình màn 2, hồi tưởng, màn 3; cân bằng (M7); M8.
 
 ## Last Completed & Verification
+- ✅ **25/12 Kiểm chéo màn 2** (`a4c25dc`): sửa 3 lỗi: kẹt ngoài tường khóa khi rơi xuống nước cạnh thuyền trùm (`LeftWallX`) · không nhặt được trang 2 dưới sạp (`SapHang` nay chỉ là cảnh) · nhạc trùm không tắt sau khi tha. Biên dịch bản mô phỏng OK, 250 test qua, 37 test cần Unity thật. **Phải dựng lại scene.**
+  - Chưa sửa, để ý khi chơi thử: thắng Thủy Xà chưa lưu tới lúc tổng kết màn · 2 khe nước sang bờ rộng 3,0 đv (nhảy tối đa khoảng 3,8) · đòn Thủy Xà có thể không có tiếng.
+- 🔄 **Kiểm chéo màn 3**: đang làm ở `work/xr3`, chưa gộp.
 - ✅ **25/12 Đợt 6, nhánh `claude/fix-m2-review`** (Opus điều phối; Opus làm trùm, Sonnet làm phần còn lại; Gemini không gọi được từ cloud nên Sonnet làm thay). Kiểm: biên dịch bằng thư viện Unity cũ + stub, test logic qua; test cần engine thật bị bỏ qua.
   - Dùng chung: `IHitReactionModifier`, `IGrappleThrowOutcome`, `AttackPattern`, `EliteRules`, `IStageClearSource`, `ICheckpointSkip`, `StageFlow` (tranh mở đầu → chơi → tranh kết → tổng kết → làng nghỉ).
   - Trùm: `Enemies/Bosses/{GaDauLinh,ThuyXa,LaoCaKheo,Lam}/`. Trùm phụ dùng `EnemyDef.elite`.
@@ -41,7 +44,7 @@
 - **H4:** chỉ 1 Unity Editor. Kiểm code bằng Roslyn (rsp ở `Library/Bee/artifacts/1900b0aE.dag/*.rsp`).
 
 ### W8 · User (Unity Editor)
-1. Checkout `claude/fix-m2-review`, mở Unity. Lần đầu tự dựng mọi scene; nếu không thấy `Man2_BenVan` thì chạy menu `HacHo/Dựng lại TẤT CẢ scene`.
+1. Checkout `claude/nifty-ride-qlqeja`, mở Unity. Lần đầu tự dựng mọi scene; nếu không thấy `Man2_BenVan` thì chạy menu `HacHo/Dựng lại TẤT CẢ scene`.
 2. Console 0 lỗi → Test Runner EditMode chạy hết.
 3. Mở `MainMenu`, Play, chơi từ đầu tới trận với Lam. Ghi lại chỗ kẹt, chỗ quá khó, tiếng khó nghe.
 4. Commit các file `.meta`, `.asset`, `.unity` Unity vừa sinh ra. Báo Claude sửa.
